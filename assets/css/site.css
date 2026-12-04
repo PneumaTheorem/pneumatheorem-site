@@ -179,19 +179,23 @@ h1:lang(ja), h2:lang(ja), h1:lang(zh-Hant), h2:lang(zh-Hant) { word-break: auto-
 }
 .hero picture, .hero picture img {
   position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2;
-  object-fit: cover; object-position: 50% 22%;
+  object-fit: cover; object-position: 48% 6%;
 }
-/* 視差的主視覺（2026-11-13，build.py 的 hero_art、assets/js/hero.js）：四張同一個取景的圖疊在一起。
-   每一層的 picture 照上面那一條（absolute、cover）—— 背景、她、眨眼對得齊，靠的就是它們用同一個 object-fit 與 object-position。 */
-.hero-art { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+/* 主視覺（2026-12-05）：demo/ 完整圖，不拆層。三張同一張完整圖（睜、半閉、全閉）對齊疊著溶解。
+   方圖用 cover、靠上取景，才切不到頭頂（頭髮約從畫面上方開始）。 */
+.hero-art { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: #0c0d12; }
 .hero-art .layer { position: absolute; inset: 0; transform: scale(1.06); will-change: transform; }
-.hero-art .blink { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .hero-art .layer { transform: none; will-change: auto; } }
+.hero-art .blink { opacity: 0; transition: opacity 90ms linear; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .layer { transform: none; will-change: auto; }
+  .hero-art .blink { transition: none; }
+}
 .hero::after {
   content: ''; position: absolute; inset: 0; z-index: -1;
+  /* 底部壓暗只蓋標題那一帶（約下 26%）。舊的 42% 正好落在脖子，完整立繪會出現一道橫切。 */
   background:
     linear-gradient(90deg, rgba(8, 9, 14, 0.86) 0%, rgba(8, 9, 14, 0.55) 34%, rgba(8, 9, 14, 0) 62%),
-    linear-gradient(0deg, rgba(8, 9, 14, 0.85) 0%, rgba(8, 9, 14, 0) 42%);
+    linear-gradient(0deg, rgba(8, 9, 14, 0.85) 0%, rgba(8, 9, 14, 0) 26%);
 }
 .hero-inner { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .hero-copy { max-width: 560px; }
@@ -201,8 +205,12 @@ h1:lang(ja), h2:lang(ja), h1:lang(zh-Hant), h2:lang(zh-Hant) { word-break: auto-
 .hero .lede { font-size: clamp(17px, 1.6vw, 19px); color: rgba(241, 238, 247, 0.86); margin-bottom: 28px; }
 @media (max-width: 760px) {
   .hero { min-height: 92vh; align-items: flex-end; }
-  .hero picture img { object-position: 66% 14%; }
-  .hero::after { background: linear-gradient(0deg, rgba(8, 9, 14, 0.94) 0%, rgba(8, 9, 14, 0.7) 45%, rgba(8, 9, 14, 0.05) 75%); }
+  .hero picture img { object-position: 42% 4%; }
+  .hero::after {
+    background:
+      linear-gradient(90deg, rgba(8, 9, 14, 0.88) 0%, rgba(8, 9, 14, 0.5) 40%, rgba(8, 9, 14, 0) 70%),
+      linear-gradient(0deg, rgba(8, 9, 14, 0.92) 0%, rgba(8, 9, 14, 0) 30%);
+  }
 }
 
 /* LADE 的字標 —— 跟 App 的日期（WEDNESDAY）同一套：Cinzel、寬字距 */
@@ -226,8 +234,8 @@ h1:lang(ja), h2:lang(ja), h1:lang(zh-Hant), h2:lang(zh-Hant) { word-break: auto-
 .hero-center .dateline { justify-content: center; }
 @media (max-width: 560px) { .dateline { flex-wrap: wrap; gap: 6px 10px; letter-spacing: 0.24em; } .dateline::before, .dateline::after { display: none; } }
 .hero-lade { min-height: min(100vh, 920px); }
-.hero-lade picture img { object-position: 50% 18%; }
-@media (max-width: 760px) { .hero-lade picture img { object-position: 46% 12%; } }
+.hero-lade picture img { object-position: 50% 8%; }
+@media (max-width: 760px) { .hero-lade picture img { object-position: 48% 4%; } }
 .hero.hero-center::after {
   background: linear-gradient(0deg, rgba(8, 9, 14, 0.95) 0%, rgba(8, 9, 14, 0.78) 34%, rgba(8, 9, 14, 0.25) 62%, rgba(8, 9, 14, 0) 78%);
 }
