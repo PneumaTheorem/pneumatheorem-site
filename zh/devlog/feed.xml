@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hant">
+  <title>PneumaTheorem — 日誌</title>
+  <subtitle>我們怎麼做 LADE、一路上學到什麼：工程筆記、怎麼和 AI 一起工作、短更新與版本說明。每篇文章以這裡為準，其他平台的貼文都會連回來。</subtitle>
+  <link href="https://pneumatheorem.org/zh/devlog/feed.xml" rel="self"/>
+  <link href="https://pneumatheorem.org/zh/devlog/"/>
+  <id>https://pneumatheorem.org/zh/devlog/</id>
+  <updated>2026-11-28T00:00:00+08:00</updated>
+  <entry>
+    <title>12 月上半月：大型版本更新，Windows Beta 同步推出</title>
+    <link href="https://pneumatheorem.org/zh/devlog/first-half-of-december-major-update-and-windows-beta/"/>
+    <id>https://pneumatheorem.org/zh/devlog/first-half-of-december-major-update-and-windows-beta/</id>
+    <published>2026-11-28T00:00:00+08:00</published>
+    <updated>2026-11-28T00:00:00+08:00</updated>
+    <author><name>PneumaTheorem</name></author>
+    <category term="lade" label="LADE 版本與說明"/>
+    <category term="release"/>
+    <category term="macos"/>
+    <category term="windows"/>
+    <summary>2026 年 12 月上半月，LADE Aquarium 將結束搶先體驗。</summary>
+    <content type="html">&lt;p&gt;2026 年 12 月上半月，LADE Aquarium 將結束搶先體驗。Mac 版迎來以全新原生引擎重寫的大型更新，Windows Beta 也在同一天推出。上線當天會在這裡和 X 公布。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://pneumatheorem.org/zh/lade/aquarium/&quot;&gt;認識 LADE Aquarium →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>品牌架構更新</title>
+    <link href="https://pneumatheorem.org/zh/devlog/brand-architecture-lade-and-intense/"/>
+    <id>https://pneumatheorem.org/zh/devlog/brand-architecture-lade-and-intense/</id>
+    <published>2026-11-24T00:00:00+08:00</published>
+    <updated>2026-11-24T00:00:00+08:00</updated>
+    <author><name>PneumaTheorem</name></author>
+    <category term="devlog" label="開發日誌與更新"/>
+    <category term="studio"/>
+    <summary>PneumaTheorem 之下有兩個子品牌：LADE 是世界觀與數位作品，INTENSE 是實體精品。</summary>
+    <content type="html">&lt;p&gt;PneumaTheorem 之下有兩個子品牌：LADE 是世界觀與數位作品，INTENSE 是實體精品。官網首頁改為導覽總覽，並新增 LADE 世界觀專頁。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://pneumatheorem.org/zh/lade/&quot;&gt;進入 LADE 的世界 →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>LADE Aquarium 免費開放下載</title>
+    <link href="https://pneumatheorem.org/zh/devlog/lade-aquarium-is-free-to-download/"/>
+    <id>https://pneumatheorem.org/zh/devlog/lade-aquarium-is-free-to-download/</id>
+    <published>2026-11-22T00:00:00+08:00</published>
+    <updated>2026-11-22T00:00:00+08:00</updated>
+    <author><name>PneumaTheorem</name></author>
+    <category term="lade" label="LADE 版本與說明"/>
+    <category term="release"/>
+    <category term="macos"/>
+    <summary>macOS 動態桌布 LADE Aquarium 本體免費開放下載，女武神擴充包同步推出。</summary>
+    <content type="html">&lt;p&gt;macOS 動態桌布 LADE Aquarium 本體免費開放下載，女武神擴充包同步推出。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://pneumatheorem.org/zh/lade/aquarium/&quot;&gt;認識 LADE Aquarium →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+</feed>

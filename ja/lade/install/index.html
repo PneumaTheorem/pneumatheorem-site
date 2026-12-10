@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LADE Aquarium のインストール — PneumaTheorem</title>
-<meta name="description" content="早期アクセス版がまだ Apple の公証を受けていないあいだ、macOS で LADE Aquarium を開く方法。">
+<meta name="description" content="macOS で LADE Aquarium を開く方法。Mac 版は Apple の公証を受けていないため、初回起動のみ一手間かかります。">
 <link rel="canonical" href="https://pneumatheorem.org/ja/lade/install/">
 <link rel="alternate" hreflang="en" href="https://pneumatheorem.org/lade/install/">
 <link rel="alternate" hreflang="zh-Hant" href="https://pneumatheorem.org/zh/lade/install/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PneumaTheorem">
 <meta property="og:title" content="LADE Aquarium のインストール — PneumaTheorem">
-<meta property="og:description" content="早期アクセス版がまだ Apple の公証を受けていないあいだ、macOS で LADE Aquarium を開く方法。">
+<meta property="og:description" content="macOS で LADE Aquarium を開く方法。Mac 版は Apple の公証を受けていないため、初回起動のみ一手間かかります。">
 <meta property="og:url" content="https://pneumatheorem.org/ja/lade/install/">
 <meta property="og:image" content="https://pneumatheorem.org/assets/img/og-1200x630.jpg?v=1a70ddfc">
 <meta property="og:locale" content="ja_JP">
@@ -38,14 +38,14 @@
   <header class="page-head">
     <p class="eyebrow">LADE</p>
     <h1>LADE Aquarium のインストール</h1>
-    <p class="lede">早期アクセス版はまだ Apple の公証を受けていないため、最初の起動時に macOS が確認を求めます。一分ほどで終わり、一度だけで済みます。</p>
+    <p class="lede">LADE Aquarium の Mac 版は Apple の公証を受けていないため、最初の起動時に macOS が確認を求めます。一分ほどで終わり、一度だけで済みます。</p>
   </header>
   <div class="doc"><div class="doc-body">
-    <p class="notice"><strong>なぜ警告が出るの？</strong> 公証には Apple Developer の会員登録が必要で、それが LADE の最初のマイルストーンです。公証が済めば、このページは必要なくなります。</p>
+    <p class="notice"><strong>なぜ警告が出るの？</strong> 公証には Apple Developer の会員登録が必要ですが、LADE の Mac 版はそれを使っていないため、macOS が開発元を確認できません。下の手順で一度だけ確認してください。macOS 13・14 では LADE Aquarium を右クリックして <span class="ui">開く</span> を選べます。macOS 15 以降は右クリックでは警告を回避できないため、下のシステム設定の方法を使ってください。</p>
     <h2>macOS 15 Sequoia 以降</h2>
     <ol class="steps-big"><li><h3>LADE Aquarium を「アプリケーション」へ</h3><p>ダウンロードしたファイルを解凍し、LADE Aquarium を「アプリケーション」フォルダへドラッグします。</p></li><li><h3>一度開く</h3><p>「開発元を確認できません」と表示されます。<span class="ui">完了</span> をクリックしてください（「ゴミ箱に入れる」ではなく）。</p></li><li><h3>システム設定で許可する</h3><p><span class="ui">システム設定</span> → <span class="ui">プライバシーとセキュリティ</span> を開き、「セキュリティ」までスクロールして、LADE Aquarium の横の <span class="ui">このまま開く</span> をクリック。パスワードまたは Touch ID で確認します。</p></li><li><h3>もう一度 LADE Aquarium を開く</h3><p>続いて表示されるダイアログで <span class="ui">開く</span> をクリック。次からは普通に開けます。</p></li></ol>
     <h2>macOS 13 Ventura / 14 Sonoma</h2>
-    <p>「アプリケーション」で LADE Aquarium を Control キーを押しながらクリックし、<span class="ui">開く</span> を選んで、ダイアログでもう一度 <span class="ui">開く</span> をクリックします。上のシステム設定の方法でも開けます。</p>
+    <p>「アプリケーション」で LADE Aquarium を右クリック（または Control キーを押しながらクリック）し、<span class="ui">開く</span> を選んで、ダイアログでもう一度 <span class="ui">開く</span> をクリックします。上のシステム設定の方法でも開けます。</p>
     <h2>LADE Aquarium が求めることのある許可</h2>
     <ul><li><strong>カレンダー</strong> — 次の予定をデスクトップに表示するため。予定は Mac の中でのみ読み取ります。</li><li><strong>画面とシステムオーディオの収録</strong> — 音楽の光の輪と彼女の歌う動きが、再生中の音に反応するため。リアルタイムで解析するだけで、録音・保存・送信はしません。</li><li><strong>アクセシビリティ</strong> — 「システムの音量表示を置き換える」をオンにしたときだけ求められ、音量・消音・明るさのキーを受け取るためだけに使います。</li></ul>
     <p>どれも任意です。許可しなくても LADE Aquarium は使えます。</p>
@@ -74,6 +74,7 @@
         <li><a href="/ja/lade/install/">インストール方法</a></li>
         <li><a href="/ja/news/">お知らせ</a></li>
         <li><a href="https://x.com/PneumaTheorem" rel="noopener">X</a></li><li><a href="https://www.youtube.com/@PneumaTheorem" rel="noopener">YouTube</a></li><li><a href="https://www.reddit.com/user/PneumaTheorem/" rel="noopener">Reddit</a></li>
+        <li><a href="https://github.com/PneumaTheorem" rel="noopener">GitHub</a></li>
       </ul>
     </div>
     <div>

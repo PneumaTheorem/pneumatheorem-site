@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>PneumaTheorem — Devlog</title>
+  <subtitle>How we build LADE and what we learn along the way: engineering notes, how we work with AI, short updates and release notes. The canonical write-up always lives here; posts on other platforms point back here.</subtitle>
+  <link href="https://pneumatheorem.org/devlog/feed.xml" rel="self"/>
+  <link href="https://pneumatheorem.org/devlog/"/>
+  <id>https://pneumatheorem.org/devlog/</id>
+  <updated>2026-11-28T00:00:00+08:00</updated>
+  <entry>
+    <title>First half of December: a major update, and LADE Aquarium on Windows (Beta)</title>
+    <link href="https://pneumatheorem.org/devlog/first-half-of-december-major-update-and-windows-beta/"/>
+    <id>https://pneumatheorem.org/devlog/first-half-of-december-major-update-and-windows-beta/</id>
+    <published>2026-11-28T00:00:00+08:00</published>
+    <updated>2026-11-28T00:00:00+08:00</updated>
+    <author><name>PneumaTheorem</name></author>
+    <category term="lade" label="LADE releases"/>
+    <category term="release"/>
+    <category term="macos"/>
+    <category term="windows"/>
+    <summary>In the first half of December 2026, LADE Aquarium leaves Early Access.</summary>
+    <content type="html">&lt;p&gt;In the first half of December 2026, LADE Aquarium leaves Early Access. The Mac version gets a major update rebuilt on a new native engine, and a Windows Beta arrives the same day. We&amp;#x27;ll announce it here and on X the day it goes live.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://pneumatheorem.org/lade/aquarium/&quot;&gt;About LADE Aquarium →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Brand architecture</title>
+    <link href="https://pneumatheorem.org/devlog/brand-architecture-lade-and-intense/"/>
+    <id>https://pneumatheorem.org/devlog/brand-architecture-lade-and-intense/</id>
+    <published>2026-11-24T00:00:00+08:00</published>
+    <updated>2026-11-24T00:00:00+08:00</updated>
+    <author><name>PneumaTheorem</name></author>
+    <category term="devlog" label="Devlog &amp; updates"/>
+    <category term="studio"/>
+    <summary>PneumaTheorem now has two sub-brands on the site: LADE, the world and all software; and INTENSE, physical goods.</summary>
+    <content type="html">&lt;p&gt;PneumaTheorem now has two sub-brands on the site: LADE, the world and all software; and INTENSE, physical goods. The homepage is a guide, and LADE has a worldview hub.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://pneumatheorem.org/lade/&quot;&gt;Enter the world of LADE →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>LADE Aquarium is free to download</title>
+    <link href="https://pneumatheorem.org/devlog/lade-aquarium-is-free-to-download/"/>
+    <id>https://pneumatheorem.org/devlog/lade-aquarium-is-free-to-download/</id>
+    <published>2026-11-22T00:00:00+08:00</published>
+    <updated>2026-11-22T00:00:00+08:00</updated>
+    <author><name>PneumaTheorem</name></author>
+    <category term="lade" label="LADE releases"/>
+    <category term="release"/>
+    <category term="macos"/>
+    <summary>The macOS living wallpaper LADE Aquarium is free to download, and the Valkyrie Pack is available at the same time.</summary>
+    <content type="html">&lt;p&gt;The macOS living wallpaper LADE Aquarium is free to download, and the Valkyrie Pack is available at the same time.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://pneumatheorem.org/lade/aquarium/&quot;&gt;Discover LADE Aquarium →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+</feed>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PneumaTheorem — Devlog</title>
+    <link>https://pneumatheorem.org/devlog/</link>
+    <description>How we build LADE and what we learn along the way: engineering notes, how we work with AI, short updates and release notes. The canonical write-up always lives here; posts on other platforms point back here.</description>
+    <language>en</language>
+    <atom:link href="https://pneumatheorem.org/devlog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>First half of December: a major update, and LADE Aquarium on Windows (Beta)</title>
+      <link>https://pneumatheorem.org/devlog/first-half-of-december-major-update-and-windows-beta/</link>
+      <guid isPermaLink="true">https://pneumatheorem.org/devlog/first-half-of-december-major-update-and-windows-beta/</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0800</pubDate>
+      <category>LADE releases</category>
+      <description>In the first half of December 2026, LADE Aquarium leaves Early Access.</description>
+    </item>
+    <item>
+      <title>Brand architecture</title>
+      <link>https://pneumatheorem.org/devlog/brand-architecture-lade-and-intense/</link>
+      <guid isPermaLink="true">https://pneumatheorem.org/devlog/brand-architecture-lade-and-intense/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0800</pubDate>
+      <category>Devlog &amp; updates</category>
+      <description>PneumaTheorem now has two sub-brands on the site: LADE, the world and all software; and INTENSE, physical goods.</description>
+    </item>
+    <item>
+      <title>LADE Aquarium is free to download</title>
+      <link>https://pneumatheorem.org/devlog/lade-aquarium-is-free-to-download/</link>
+      <guid isPermaLink="true">https://pneumatheorem.org/devlog/lade-aquarium-is-free-to-download/</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0800</pubDate>
+      <category>LADE releases</category>
+      <description>The macOS living wallpaper LADE Aquarium is free to download, and the Valkyrie Pack is available at the same time.</description>
+    </item>
+  </channel>
+</rss>

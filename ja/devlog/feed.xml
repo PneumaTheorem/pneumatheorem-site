@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <title>PneumaTheorem — 日誌</title>
+  <subtitle>LADE をどう作っているか、その途中で学んだこと。技術メモ、AI との進め方、短い更新、リリースノートをまとめています。各記事の正本はここにあり、他のサービスの投稿はここへ戻ります。</subtitle>
+  <link href="https://pneumatheorem.org/ja/devlog/feed.xml" rel="self"/>
+  <link href="https://pneumatheorem.org/ja/devlog/"/>
+  <id>https://pneumatheorem.org/ja/devlog/</id>
+  <updated>2026-11-28T00:00:00+08:00</updated>
+  <entry>
+    <title>12月前半：大型アップデートと Windows ベータ版</title>
+    <link href="https://pneumatheorem.org/ja/devlog/first-half-of-december-major-update-and-windows-beta/"/>
+    <id>https://pneumatheorem.org/ja/devlog/first-half-of-december-major-update-and-windows-beta/</id>
+    <published>2026-11-28T00:00:00+08:00</published>
+    <updated>2026-11-28T00:00:00+08:00</updated>
+    <author><name>PneumaTheorem</name></author>
+    <category term="lade" label="LADE リリース"/>
+    <category term="release"/>
+    <category term="macos"/>
+    <category term="windows"/>
+    <summary>2026年12月前半、LADE Aquarium は早期アクセスを終了します。</summary>
+    <content type="html">&lt;p&gt;2026年12月前半、LADE Aquarium は早期アクセスを終了します。Mac 版は新しいネイティブエンジンで作り直した大型アップデートを迎え、同じ日に Windows ベータ版も公開します。公開日はここと X でお知らせします。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://pneumatheorem.org/ja/lade/aquarium/&quot;&gt;LADE Aquarium について →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>ブランド構成を更新</title>
+    <link href="https://pneumatheorem.org/ja/devlog/brand-architecture-lade-and-intense/"/>
+    <id>https://pneumatheorem.org/ja/devlog/brand-architecture-lade-and-intense/</id>
+    <published>2026-11-24T00:00:00+08:00</published>
+    <updated>2026-11-24T00:00:00+08:00</updated>
+    <author><name>PneumaTheorem</name></author>
+    <category term="devlog" label="開発ログとお知らせ"/>
+    <category term="studio"/>
+    <summary>PneumaTheorem の下に二つのサブブランドがあります。</summary>
+    <content type="html">&lt;p&gt;PneumaTheorem の下に二つのサブブランドがあります。LADE は世界観とデジタル作品、INTENSE は実物の工芸です。ホームページは案内の概観に整え、LADE の世界観ページを追加しました。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://pneumatheorem.org/ja/lade/&quot;&gt;LADE の世界へ →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>LADE Aquarium の無料ダウンロードを開始</title>
+    <link href="https://pneumatheorem.org/ja/devlog/lade-aquarium-is-free-to-download/"/>
+    <id>https://pneumatheorem.org/ja/devlog/lade-aquarium-is-free-to-download/</id>
+    <published>2026-11-22T00:00:00+08:00</published>
+    <updated>2026-11-22T00:00:00+08:00</updated>
+    <author><name>PneumaTheorem</name></author>
+    <category term="lade" label="LADE リリース"/>
+    <category term="release"/>
+    <category term="macos"/>
+    <summary>macOS 向けライブ壁紙 LADE Aquarium の本体を無料でダウンロードできるようになり、ヴァルキリー拡張パックも同時に公開しました。</summary>
+    <content type="html">&lt;p&gt;macOS 向けライブ壁紙 LADE Aquarium の本体を無料でダウンロードできるようになり、ヴァルキリー拡張パックも同時に公開しました。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://pneumatheorem.org/ja/lade/aquarium/&quot;&gt;LADE Aquarium を見る →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+</feed>

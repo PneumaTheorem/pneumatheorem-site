@@ -4,25 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>開発日誌 — PneumaTheorem</title>
-<meta name="description" content="PneumaTheorem がいま作っているゲームと製品の日誌。正本はここに置きます。">
+<meta name="description" content="LADE をどう作っているか、その途中で学んだこと。技術メモ、AI との進め方、短い更新、リリースノートをまとめています。各記事の正本はここにあり、他のサービスの投稿はここへ戻ります。">
 <link rel="canonical" href="https://pneumatheorem.org/ja/devlog/">
 <link rel="alternate" hreflang="en" href="https://pneumatheorem.org/devlog/">
 <link rel="alternate" hreflang="zh-Hant" href="https://pneumatheorem.org/zh/devlog/">
 <link rel="alternate" hreflang="ja" href="https://pneumatheorem.org/ja/devlog/">
 <link rel="alternate" hreflang="x-default" href="https://pneumatheorem.org/devlog/">
+<link rel="alternate" type="application/atom+xml" title="PneumaTheorem Devlog (Atom)" href="/ja/devlog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="PneumaTheorem Devlog (RSS)" href="/ja/devlog/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PneumaTheorem">
 <meta property="og:title" content="開発日誌 — PneumaTheorem">
-<meta property="og:description" content="PneumaTheorem がいま作っているゲームと製品の日誌。正本はここに置きます。">
+<meta property="og:description" content="LADE をどう作っているか、その途中で学んだこと。技術メモ、AI との進め方、短い更新、リリースノートをまとめています。各記事の正本はここにあり、他のサービスの投稿はここへ戻ります。">
 <meta property="og:url" content="https://pneumatheorem.org/ja/devlog/">
 <meta property="og:image" content="https://pneumatheorem.org/assets/img/og-1200x630.jpg?v=1a70ddfc">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@PneumaTheorem">
+<meta name="twitter:title" content="開発日誌 — PneumaTheorem">
+<meta name="twitter:description" content="LADE をどう作っているか、その途中で学んだこと。技術メモ、AI との進め方、短い更新、リリースノートをまとめています。各記事の正本はここにあり、他のサービスの投稿はここへ戻ります。">
+<meta name="twitter:image" content="https://pneumatheorem.org/assets/img/og-1200x630.jpg?v=1a70ddfc">
 <meta name="theme-color" content="#0c0d12">
 <link rel="icon" type="image/png" href="/assets/favicon-512.png">
-<link rel="apple-touch-icon" href="/assets/favicon-512.png">
 <link rel="preload" href="/assets/fonts/Cinzel-Variable-latin.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=b03a3287">
+<link rel="stylesheet" href="/assets/css/blog.css">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -34,44 +40,53 @@
   </div>
 </nav>
 
-<header class="page-head">
-  <p class="eyebrow">開発日誌</p>
+<header class="page-head blog-head">
+  <p class="eyebrow">日誌</p>
   <h1>開発日誌</h1>
-  <p class="lede">まとまった進捗があるときに、不定期で書いていきます。ゲーム、LADE の世界、INTENSE の実物の仕事。正本はすべてここに置きます。</p>
+  <p class="lede">LADE をどう作っているか、その途中で学んだこと。技術メモ、AI との進め方、短い更新、リリースノートをまとめています。各記事の正本はここにあり、他のサービスの投稿はここへ戻ります。</p>
+  <p class="head-links"><a href="/ja/devlog/feed.xml">Atom フィード</a> · <a href="/ja/devlog/rss.xml">RSS フィード</a></p>
 </header>
-<main id="main" class="doc devlog-index">
-  <div class="devlog-filters" role="group" aria-label="タグで絞り込み"><button type="button" class="chip is-on" data-filter="all" aria-pressed="true">すべて</button><span class="devlog-filter-group"><button type="button" class="chip chip-series" data-filter="series_lade" aria-pressed="false">LADE</button><button type="button" class="chip" data-filter="story" aria-pressed="false">物語</button><button type="button" class="chip" data-filter="lore" aria-pressed="false">設定</button><button type="button" class="chip" data-filter="system" aria-pressed="false">システム</button><button type="button" class="chip" data-filter="code" aria-pressed="false">プログラム</button><button type="button" class="chip" data-filter="dev" aria-pressed="false">開発</button></span><span class="devlog-filter-group"><button type="button" class="chip chip-series" data-filter="series_intense" aria-pressed="false">INTENSE</button><button type="button" class="chip" data-filter="research" aria-pressed="false">研究</button><button type="button" class="chip" data-filter="teardown" aria-pressed="false">分解</button><button type="button" class="chip" data-filter="design" aria-pressed="false">デザイン</button><button type="button" class="chip" data-filter="craft" aria-pressed="false">工芸</button></span></div>
-  <ol class="devlog-list plain"></ol>
-  <p class="devlog-empty" hidden>このタグの記事はまだありません。</p>
+<main id="main" class="doc blog-index">
+  <nav class="cat-nav" aria-label="カテゴリ"><a class="chip is-on" href="/ja/devlog/">すべての記事</a><a class="chip" href="/ja/devlog/category/devlog/">開発ログとお知らせ <small>1</small></a><a class="chip" href="/ja/devlog/category/lade/">LADE リリース <small>2</small></a></nav>
+  <section class="blog-section" aria-labelledby="feat"><h2 id="feat" class="sec-title">注目</h2><article class="post-card post-card-big">
+  <a class="post-card-link" href="/ja/devlog/first-half-of-december-major-update-and-windows-beta/">
+    <div class="post-cover"><img class="cover-img" src="/assets/img/scene-season_autumn_cathedral-night-1200.webp?v=acdf26ea" alt="An autumn cathedral scene from LADE Aquarium" loading="lazy"></div>
+    <div class="post-card-body">
+      <p class="post-cat"><span>LADE リリース</span></p>
+      <h3 lang="ja">12月前半：大型アップデートと Windows ベータ版</h3>
+      <p class="post-sum" lang="ja">2026年12月前半、LADE Aquarium は早期アクセスを終了します。</p>
+      <p class="post-meta"><time datetime="2026-11-28">2026.11.28</time> · <span>約 1 分</span></p>
+    </div>
+  </a>
+</article></section>
+  <section class="blog-section" aria-labelledby="latest"><h2 id="latest" class="sec-title">新着</h2><div class="post-grid"><article class="post-card">
+  <a class="post-card-link" href="/ja/devlog/brand-architecture-lade-and-intense/">
+    <div class="post-cover"><div class="cover-fallback cf-2" aria-hidden="true"><span>開発ログとお知らせ</span></div></div>
+    <div class="post-card-body">
+      <p class="post-cat"><span>開発ログとお知らせ</span></p>
+      <h3 lang="ja">ブランド構成を更新</h3>
+      <p class="post-sum" lang="ja">PneumaTheorem の下に二つのサブブランドがあります。</p>
+      <p class="post-meta"><time datetime="2026-11-24">2026.11.24</time> · <span>約 1 分</span></p>
+    </div>
+  </a>
+</article><article class="post-card">
+  <a class="post-card-link" href="/ja/devlog/lade-aquarium-is-free-to-download/">
+    <div class="post-cover"><img class="cover-img" src="/assets/img/keyart-night-1200.webp?v=d9493e2f" alt="LADE Aquarium key art at night" loading="lazy"></div>
+    <div class="post-card-body">
+      <p class="post-cat"><span>LADE リリース</span></p>
+      <h3 lang="ja">LADE Aquarium の無料ダウンロードを開始</h3>
+      <p class="post-sum" lang="ja">macOS 向けライブ壁紙 LADE Aquarium の本体を無料でダウンロードできるようになり、ヴァルキリー拡張パックも同時に公開しました。</p>
+      <p class="post-meta"><time datetime="2026-11-22">2026.11.22</time> · <span>約 1 分</span></p>
+    </div>
+  </a>
+</article></div></section>
+  
+  <section class="blog-section" aria-labelledby="tg"><h2 id="tg" class="sec-title">タグ</h2><div class="tag-cloud"><a class="chip" href="/ja/devlog/tag/macos/">macOS <small>2</small></a><a class="chip" href="/ja/devlog/tag/release/">リリース <small>2</small></a><a class="chip" href="/ja/devlog/tag/studio/">スタジオ <small>1</small></a><a class="chip" href="/ja/devlog/tag/windows/">Windows <small>1</small></a></div></section>
+  <aside class="subscribe-box" aria-label="更新を受け取る">
+  <div><h2>更新を受け取る</h2><p>新しい記事はまずここに載ります。RSS リーダーで購読できます。</p></div>
+  <p class="subscribe-links"><a class="btn btn-sm" href="/ja/devlog/feed.xml">Atom フィード</a> <a class="btn btn-sm btn-ghost" href="/ja/devlog/rss.xml">RSS フィード</a></p>
+</aside>
 </main>
-<script>
-(function () {
-  var root = document.querySelector('.devlog-index');
-  if (!root) return;
-  var btns = root.querySelectorAll('[data-filter]');
-  var items = root.querySelectorAll('.devlog-list [data-tag]');
-  var empty = root.querySelector('.devlog-empty');
-  root.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-filter]');
-    if (!b || !root.contains(b)) return;
-    var f = b.getAttribute('data-filter');
-    for (var i = 0; i < btns.length; i++) {
-      var on = btns[i] === b;
-      btns[i].classList.toggle('is-on', on);
-      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-    var n = 0;
-    for (var j = 0; j < items.length; j++) {
-      var tag = items[j].getAttribute('data-tag');
-      var series = items[j].getAttribute('data-series') || '';
-      var show = (f === 'all' || tag === f || (f.indexOf('series_') === 0 && series === f.slice(7)));
-      items[j].hidden = !show;
-      if (show) n++;
-    }
-    if (empty) empty.hidden = n > 0;
-  });
-})();
-</script>
 <footer>
   <div class="footer-inner">
     <div>
@@ -93,6 +108,7 @@
         <li><a href="/ja/lade/install/">インストール方法</a></li>
         <li><a href="/ja/news/">お知らせ</a></li>
         <li><a href="https://x.com/PneumaTheorem" rel="noopener">X</a></li><li><a href="https://www.youtube.com/@PneumaTheorem" rel="noopener">YouTube</a></li><li><a href="https://www.reddit.com/user/PneumaTheorem/" rel="noopener">Reddit</a></li>
+        <li><a href="https://github.com/PneumaTheorem" rel="noopener">GitHub</a></li>
       </ul>
     </div>
     <div>
@@ -155,5 +171,7 @@
   sync();
 })();
 </script>
+</body>
+</html>
 </body>
 </html>

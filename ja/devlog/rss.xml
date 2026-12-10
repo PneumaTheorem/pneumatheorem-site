@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PneumaTheorem — 日誌</title>
+    <link>https://pneumatheorem.org/ja/devlog/</link>
+    <description>LADE をどう作っているか、その途中で学んだこと。技術メモ、AI との進め方、短い更新、リリースノートをまとめています。各記事の正本はここにあり、他のサービスの投稿はここへ戻ります。</description>
+    <language>ja</language>
+    <atom:link href="https://pneumatheorem.org/ja/devlog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>12月前半：大型アップデートと Windows ベータ版</title>
+      <link>https://pneumatheorem.org/ja/devlog/first-half-of-december-major-update-and-windows-beta/</link>
+      <guid isPermaLink="true">https://pneumatheorem.org/ja/devlog/first-half-of-december-major-update-and-windows-beta/</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0800</pubDate>
+      <category>LADE リリース</category>
+      <description>2026年12月前半、LADE Aquarium は早期アクセスを終了します。</description>
+    </item>
+    <item>
+      <title>ブランド構成を更新</title>
+      <link>https://pneumatheorem.org/ja/devlog/brand-architecture-lade-and-intense/</link>
+      <guid isPermaLink="true">https://pneumatheorem.org/ja/devlog/brand-architecture-lade-and-intense/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0800</pubDate>
+      <category>開発ログとお知らせ</category>
+      <description>PneumaTheorem の下に二つのサブブランドがあります。</description>
+    </item>
+    <item>
+      <title>LADE Aquarium の無料ダウンロードを開始</title>
+      <link>https://pneumatheorem.org/ja/devlog/lade-aquarium-is-free-to-download/</link>
+      <guid isPermaLink="true">https://pneumatheorem.org/ja/devlog/lade-aquarium-is-free-to-download/</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0800</pubDate>
+      <category>LADE リリース</category>
+      <description>macOS 向けライブ壁紙 LADE Aquarium の本体を無料でダウンロードできるようになり、ヴァルキリー拡張パックも同時に公開しました。</description>
+    </item>
+  </channel>
+</rss>
