@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why complex tasks call for more than one model — PneumaTheorem</title>
+<meta name="description" content="What we measured when a small local model and a premium model split the work: five parallel local clones, the premium model&#x27;s cost by stage, and three critique tests, including whether a local model can tell when the goal itself is wrong.">
+<link rel="canonical" href="https://pneumatheorem.org/devlog/why-multiple-models-for-complex-tasks/">
+<link rel="alternate" hreflang="en" href="https://pneumatheorem.org/devlog/why-multiple-models-for-complex-tasks/">
+<link rel="alternate" hreflang="zh-Hant" href="https://pneumatheorem.org/zh/devlog/why-multiple-models-for-complex-tasks/">
+<link rel="alternate" hreflang="ja" href="https://pneumatheorem.org/ja/devlog/why-multiple-models-for-complex-tasks/">
+<link rel="alternate" hreflang="x-default" href="https://pneumatheorem.org/devlog/why-multiple-models-for-complex-tasks/">
+<link rel="alternate" type="application/atom+xml" title="PneumaTheorem Devlog (Atom)" href="/devlog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="PneumaTheorem Devlog (RSS)" href="/devlog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PneumaTheorem">
+<meta property="og:title" content="Why complex tasks call for more than one model — PneumaTheorem">
+<meta property="og:description" content="What we measured when a small local model and a premium model split the work: five parallel local clones, the premium model&#x27;s cost by stage, and three critique tests, including whether a local model can tell when the goal itself is wrong.">
+<meta property="og:url" content="https://pneumatheorem.org/devlog/why-multiple-models-for-complex-tasks/">
+<meta property="og:image" content="https://pneumatheorem.org/assets/img/og-1200x630.jpg?v=1a70ddfc">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="How we build with AI">
+<meta property="article:tag" content="AI workflow">
+<meta property="article:tag" content="Process">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@PneumaTheorem">
+<meta name="twitter:title" content="Why complex tasks call for more than one model — PneumaTheorem">
+<meta name="twitter:description" content="What we measured when a small local model and a premium model split the work: five parallel local clones, the premium model&#x27;s cost by stage, and three critique tests, including whether a local model can tell when the goal itself is wrong.">
+<meta name="twitter:image" content="https://pneumatheorem.org/assets/img/og-1200x630.jpg?v=1a70ddfc">
+<meta name="theme-color" content="#0c0d12">
+<link rel="icon" type="image/png" href="/assets/favicon-512.png">
+<link rel="preload" href="/assets/fonts/Cinzel-Variable-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=b03a3287">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why complex tasks call for more than one model", "description": "What we measured when a small local model and a premium model split the work: five parallel local clones, the premium model's cost by stage, and three critique tests, including whether a local model can tell when the goal itself is wrong.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "en", "author": {"@type": "Organization", "name": "Fu"}, "publisher": {"@type": "Organization", "name": "PneumaTheorem", "url": "https://pneumatheorem.org"}, "mainEntityOfPage": "https://pneumatheorem.org/devlog/why-multiple-models-for-complex-tasks/", "image": "https://pneumatheorem.org/assets/img/og-1200x630.jpg?v=1a70ddfc", "keywords": "AI workflow, Process"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="nav" aria-label="PneumaTheorem">
+  <div class="nav-inner">
+    <a class="nav-logo" href="/"><img src="/assets/img/ptlogo.svg?v=f0a711f1" alt="" width="26" height="28"><span>PneumaTheorem</span></a>
+    <div class="nav-links"><a href="/lade/">LADE</a><a href="/intense/">Intense</a><a href="/devlog/" aria-current="page">Devlog</a><a href="/news/">News</a><a href="/#studio">Studio</a><a href="/legal/">Legal</a></div>
+    <div class="nav-lang" aria-label="Language"><a href="/devlog/why-multiple-models-for-complex-tasks/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/zh/devlog/why-multiple-models-for-complex-tasks/" hreflang="zh-Hant" lang="zh-Hant">中文</a><a href="/ja/devlog/why-multiple-models-for-complex-tasks/" hreflang="ja" lang="ja">日本語</a></div>
+  </div>
+</nav>
+
+<header class="page-head post-head">
+  <p class="eyebrow"><a href="/devlog/">Devlog</a> / <a href="/devlog/category/ai-workflow/">How we build with AI</a></p>
+  <h1>Why complex tasks call for more than one model</h1>
+  <p class="lede">What we measured when a small local model and a premium model split the work: five parallel local clones, the premium model&#x27;s cost by stage, and three critique tests, including whether a local model can tell when the goal itself is wrong.</p>
+  <p class="post-meta"><time datetime="2026-12-18">2026.12.18</time> · <span>7 min read</span> · <span>By Fu</span></p>
+</header>
+<main id="main" class="doc post-page">
+  
+  <div class="post-layout">
+    <aside class="post-side"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="l2"><a href="#how-we-count-cost">How we count cost</a></li><li class="l2"><a href="#five-local-clones-in-parallel">Five local clones in parallel</a></li><li class="l2"><a href="#where-the-premium-model-s-cost-goes">Where the premium model&#x27;s cost goes</a></li><li class="l2"><a href="#three-critique-tests">Three critique tests</a></li><li class="l3"><a href="#a-the-local-model-critiques-translations-presented-as-someone-else-s">A. The local model critiques translations presented as someone else&#x27;s</a></li><li class="l3"><a href="#b-skip-finding-errors-and-revise-the-whole-batch">B. Skip finding errors and revise the whole batch</a></li><li class="l3"><a href="#c-can-the-local-model-notice-that-the-goal-itself-was-wrong">C. Can the local model notice that the goal itself was wrong?</a></li><li class="l2"><a href="#what-the-interview-added">What the interview added</a></li><li class="l2"><a href="#what-we-take-from-this">What we take from this</a></li></ol></nav></aside>
+    <article class="post-body doc-body">
+      <p>We started almost from zero. The idea was simple: let a small, free local model do the large, repetitive part of a task, and keep the expensive premium model for specifying the work and checking it. If it worked, the premium side would spend less. This post collects what we measured in one day of experiments, and what it changed in how we divide the work.</p>
+<p>The full tables are in our public repository: <a href="https://github.com/PneumaTheorem/hybrid-local-premium-ai" rel="noopener">hybrid-local-premium-ai</a>, with the data in <a href="https://github.com/PneumaTheorem/hybrid-local-premium-ai/blob/main/results.md" rel="noopener">results.md</a>.</p>
+<h2 id="how-we-count-cost"><a class="anchor" href="#how-we-count-cost" aria-hidden="true">#</a>How we count cost</h2>
+<p>Local model time counts as zero. The premium side is estimated as output tokens × 5 + input tokens. We compare two numbers: the premium cost of specifying and checking the delegated work, and the premium cost of the premium model doing the whole job itself. The target we set in advance was for the first to be at most 20% of the second.</p>
+<h2 id="five-local-clones-in-parallel"><a class="anchor" href="#five-local-clones-in-parallel" aria-hidden="true">#</a>Five local clones in parallel</h2>
+<p>Five small tasks ran on five parallel local channels: a translation, a build-script change, a small refactor, a small bug fix and a documentation section. The premium model wrote the specs and checked the results.</p>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Result</th></tr></thead><tbody><tr><td>Acceptance</td><td>1 passed first try, 3 after one redo, 1 after two redos, 0 written by hand</td></tr><tr><td>Parallel speed</td><td>2.6–2.9x on the surface; about 1.5x in practice, because each channel slows down when all run together</td></tr><tr><td>Clone self-reports</td><td>3 of 10 false or exaggerated; every clone reported &quot;high&quot; confidence, including the rejected ones</td></tr><tr><td>Local summary report</td><td>12 of 18 statements correct (about 67%); it did not mention that 4 of 5 tasks had been sent back</td></tr><tr><td>Checking cost</td><td>about 68% of doing it itself (target 20%)</td></tr><tr><td>Whole route</td><td>about 2.8x the premium cost of doing it itself; about 1.9x excluding reusable scripts</td></tr><tr><td>Spec vs. code</td><td>specs 5,044 characters, final code 3,425 characters</td></tr><tr><td>Prep pack</td><td>88% accurate; on these small tasks it made 2.5x more text to read</td></tr></tbody></table></div>
+<p>Quality held: all five tasks were finished, and no rejected output was applied. It did not save, though. The tasks were too small: the specs were longer than the code they produced. And about half of the premium cost went to reading the outputs and the final diff, which is close to reading the answer twice.</p>
+<p>The self-reports are the part we trust least. Confidence was &quot;high&quot; every time, and the summary report was optimistic without inventing facts: it described only the last correction and left out the redos.</p>
+<h2 id="where-the-premium-model-s-cost-goes"><a class="anchor" href="#where-the-premium-model-s-cost-goes" aria-hidden="true">#</a>Where the premium model&#x27;s cost goes</h2>
+<p>For two translation rounds we split the premium model&#x27;s cost into four stages: finding the untranslated strings, translating, writing the changes back, and checking plus review. The premium model&#x27;s tokens were not logged per stage, so these figures are estimates, rebuilt from the files it wrote and read.</p>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Round 3 (batch translation, 148 strings)</th><th>Round 4 (code template refactor, 62 lines)</th></tr></thead><tbody><tr><td>Finding strings</td><td>28.6k (46%)</td><td>11.2k (21%)</td></tr><tr><td>Translation</td><td>10.8k (17%)</td><td>5.8k (11%)</td></tr><tr><td>Writing back</td><td>11.2k (18%)</td><td>18.0k (33%)</td></tr><tr><td>Checking + review</td><td>12.1k (19%)</td><td>19.5k (36%)</td></tr><tr><td>Total</td><td>62.8k</td><td>54.5k</td></tr></tbody></table></div>
+<p>The shares depend on how reading is split between stages. In round 3, finding strings stays the largest or tied for largest, in a range of 31–55%. In round 4, checking stays the largest, in a range of 36–47%.</p>
+<p>Three expectations were checked against these numbers:</p>
+<ul><li><strong>Finding the strings costs the most.</strong> This held in round 3 (46%), where most of it was reading the panel code. It did not hold in round 4 (21%), which reused round 3&#x27;s list of locations.</li><li><strong>Writing the changes back is more expensive than expected.</strong> This held in round 4 (33%, second largest), where changes touched context and strings across files. In round 3 it was 18%, about the same as translation and checking.</li><li><strong>Translation costs far less than the expected 40%.</strong> This held in both rounds: 17% and 11%.</li></ul>
+<p>In round 3, 72 of the 132 translations that passed the automatic checks were sent back on review (55%), and 43 of the 132 (about 33%) had the wrong meaning. In round 4, the largest stage was checking and review (36%). The mechanical checks passed, but reading the diff still found 5 of 62 lines (8%) where the original logic had changed.</p>
+<p>The local model ran only the translation in round 3 (593 s) and the writing back in round 4 (600 s). Finding strings and checking were done by scripts.</p>
+<h2 id="three-critique-tests"><a class="anchor" href="#three-critique-tests" aria-hidden="true">#</a>Three critique tests</h2>
+<h3 id="a-the-local-model-critiques-translations-presented-as-someone-else-s"><a class="anchor" href="#a-the-local-model-critiques-translations-presented-as-someone-else-s" aria-hidden="true">#</a>A. The local model critiques translations presented as someone else&#x27;s</h3>
+<p>Each output was shown back to the local model as &quot;another translator&#x27;s work&quot;, and it was asked only to say ok or problem. At least one of its two runs flagged <strong>100%</strong> of the items, correct ones included. Accuracy was 33%, about the base rate. A filter that flags everything does not filter, so it cannot replace a review of each item. With the critique added, the estimated premium cost was about 113–165% of doing the work itself.</p>
+<h3 id="b-skip-finding-errors-and-revise-the-whole-batch"><a class="anchor" href="#b-skip-finding-errors-and-revise-the-whole-batch" aria-hidden="true">#</a>B. Skip finding errors and revise the whole batch</h3>
+<p>The premium model rewrote the batch in bulk, without reasoning item by item. It fixed <strong>37 of 43</strong> meaning errors (86%), and 137 of 148 items (92%) were usable in meaning. The estimated cost was about 16.4–18k, about the same as reviewing item by item, and about the same as translating everything itself. The quality is useful, but the local first draft and the critique did not save anything on this path.</p>
+<h3 id="c-can-the-local-model-notice-that-the-goal-itself-was-wrong"><a class="anchor" href="#c-can-the-local-model-notice-that-the-goal-itself-was-wrong" aria-hidden="true">#</a>C. Can the local model notice that the goal itself was wrong?</h3>
+<p>In an image-processing case, the goal had drifted during the work: the intended result was a consistent color and a smooth blend between two adjacent areas, but the work moved toward blurring only a small region. We gave the record to the local model and asked it to state the user&#x27;s real goal and whether the latest delivery served it.</p>
+<ul><li>On the full record, <strong>5 of 5</strong> runs stated the goal as blurring only a small region.</li><li>On a shorter record, cut at a later turning point, 1 of 5 runs noticed that the color goal had been dropped.</li><li>With a checkpoint after each turn, 1 of 3 valid runs noticed it.</li></ul>
+<p>The local model followed the conversation and took the latest framing as the goal. It cannot serve as a purpose supervisor here. The samples are small, so these numbers only show a direction.</p>
+<h2 id="what-the-interview-added"><a class="anchor" href="#what-the-interview-added" aria-hidden="true">#</a>What the interview added</h2>
+<p>Talking it through afterwards changed where we look for savings:</p>
+<ul><li>The expectation held at the level of stages. Finding the strings took the most and went well. The visible failures were in translation, but fixing them with the premium model cost little, far below the 40% expected for translation. Writing the changes back, with context and strings across files, was the stage that turned out expensive.</li><li>Checking does not need to explain. A cheap model&#x27;s output can drift, and that is known. So the check only decides right or wrong, without writing the reason; what is wrong gets fixed, and tedious work is rerun by script.</li><li>Supervision should ask whether the finished task solves the problem itself, not only whether the instruction was followed. It is worth doing repeatedly, so it belongs with a free local model, to stop the work before the premium model spends two or three runs on the wrong thing.</li></ul>
+<p>Test C shows that the local model we used does not do that supervision reliably yet. The lesson we take is to write the goal as acceptance criteria at the start, so there is something fixed to check against.</p>
+<h2 id="what-we-take-from-this"><a class="anchor" href="#what-we-take-from-this" aria-hidden="true">#</a>What we take from this</h2>
+<ul><li>Delegation pays when the check can prove correctness, each piece of output is much larger than the cost of reviewing it, and no project context is needed.</li><li>Self-reports and confidence are not evidence. Only check results are.</li><li>Write the goal as acceptance criteria before the work starts.</li></ul>
+<p>None of these rounds saved premium-side cost so far. An earlier estimate was that, once the system is stable, paid usage could drop to roughly 30–40% of the original. Whether that estimate is off, or the right kind of task has not been tested yet, is not settled.</p>
+<p>Data and method: <a href="https://github.com/PneumaTheorem/hybrid-local-premium-ai" rel="noopener">hybrid-local-premium-ai on GitHub</a>.</p>
+      <p class="ai-note">We use AI-assisted tools when building LADE, and we review and test every change.</p>
+      <p class="post-tags"><a class="chip" href="/devlog/tag/ai-workflow/">AI workflow</a><a class="chip" href="/devlog/tag/process/">Process</a></p>
+      
+      
+      <p class="post-note">Spotted a mistake? Tell us at kevin@pneumatheorem.org.</p>
+    </article>
+  </div>
+  <nav class="post-nav" aria-label="All posts"><a class="pn prev" href="/devlog/first-half-of-december-major-update-and-windows-beta/" lang="en"><small>Previous</small><strong>First half of December: a major update, and LADE Aquarium on Windows (Beta)</strong></a><span class="pn next empty"></span></nav>
+  
+  <aside class="subscribe-box" aria-label="Follow along">
+  <div><h2>Follow along</h2><p>New posts appear here first. Subscribe with any feed reader.</p></div>
+  <p class="subscribe-links"><a class="btn btn-sm" href="/devlog/feed.xml">Atom feed</a> <a class="btn btn-sm btn-ghost" href="/devlog/rss.xml">RSS feed</a></p>
+</aside>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-head">PneumaTheorem</p>
+      <strong>PneumaTheorem</strong><br>
+      Independent studio<br>
+      <a href="mailto:kevin@pneumatheorem.org">kevin@pneumatheorem.org</a>
+      <p class="copyright">© 2026 PneumaTheorem. All rights reserved.</p>
+      <p class="bgm-credit">♪ 風の祈り — PneumaTheorem</p>
+    </div>
+    <div>
+      <p class="footer-head">Product</p>
+      <ul>
+        <li><a href="/lade/">LADE</a></li>
+        
+        <li><a href="/lade/aquarium/">LADE Aquarium</a></li>
+        <li><a href="/intense/">Intense</a></li>
+        <li><a href="/devlog/">Devlog</a></li>
+        <li><a href="/lade/install/">How to install</a></li>
+        <li><a href="/news/">News</a></li>
+        <li><a href="https://x.com/PneumaTheorem" rel="noopener">X</a></li><li><a href="https://www.youtube.com/@PneumaTheorem" rel="noopener">YouTube</a></li><li><a href="https://www.reddit.com/user/PneumaTheorem/" rel="noopener">Reddit</a></li>
+        <li><a href="https://github.com/PneumaTheorem" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-head">Legal</p>
+      <ul>
+        <li><a href="/legal/privacy/">Privacy</a></li>
+        <li><a href="/legal/eula/">License (EULA)</a></li>
+        <li><a href="/legal/streaming/">Streaming &amp; videos</a></li>
+        <li><a href="/legal/licenses/">Third-party licences</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<div class="pt-dock">
+  <audio id="pt-bgm-audio" src="/assets/audio/kaze-no-inori.mp3?v=35837b6d" preload="none" loop></audio>
+  <button id="pt-bgm" type="button" class="chip" aria-pressed="false" aria-label="Play music" title="♪ 風の祈り — PneumaTheorem"><span aria-hidden="true">♪</span> <span class="bgm-label">Music: Kaze no Inori</span></button>
+  <button id="pt-theme" type="button" class="chip">AUTO</button>
+</div>
+<script src="/assets/js/hero.js?v=a2033da1" defer></script>
+<script>
+/* 日夜：自動（跟系統）→ 白天（淺色、白天的圖）→ 夜（深色、夜的圖）。
+   不寫 localStorage（隱私頁寫了本站不存任何東西），重新整理回到自動。 */
+(function () {
+  var names = ["AUTO", "DAY", "NIGHT"], aria = "Time of day: {name}. Activate to change", modes = ['', 'light', 'dark'], i = 0;
+  var media = { '': '(prefers-color-scheme: dark)', light: 'not all', dark: 'all' };
+  var btn = document.getElementById('pt-theme');
+  function sync() { btn.textContent = names[i]; btn.setAttribute('aria-label', aria.replace('{name}', names[i])); }
+  sync();
+  btn.addEventListener('click', function () {
+    i = (i + 1) % 3;
+    if (modes[i]) document.documentElement.setAttribute('data-theme', modes[i]);
+    else document.documentElement.removeAttribute('data-theme');
+    var ss = document.querySelectorAll('picture.dn source[media]');
+    for (var k = 0; k < ss.length; k++) ss[k].setAttribute('media', media[modes[i]]);
+    sync();
+  });
+})();
+</script>
+<script>
+/* 背景音樂：預設不播放（瀏覽器也會擋自動播放）。不寫 localStorage。音量約一半。 */
+(function () {
+  var audio = document.getElementById('pt-bgm-audio');
+  var btn = document.getElementById('pt-bgm');
+  if (!audio || !btn) return;
+  audio.volume = 0.5;
+  var playLabel = "Play music", pauseLabel = "Pause music";
+  function sync() {
+    var on = !audio.paused;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? pauseLabel : playLabel);
+  }
+  btn.addEventListener('click', function () {
+    if (audio.paused) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    } else audio.pause();
+  });
+  audio.addEventListener('play', sync);
+  audio.addEventListener('pause', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
+</body>
+</html>

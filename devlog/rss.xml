@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://pneumatheorem.org/devlog/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Why complex tasks call for more than one model</title>
+      <link>https://pneumatheorem.org/devlog/why-multiple-models-for-complex-tasks/</link>
+      <guid isPermaLink="true">https://pneumatheorem.org/devlog/why-multiple-models-for-complex-tasks/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+      <category>How we build with AI</category>
+      <description>What we measured when a small local model and a premium model split the work: five parallel local clones, the premium model&#x27;s cost by stage, and three critique tests, including whether a local model can tell when the goal itself is wrong.</description>
+    </item>
+    <item>
       <title>First half of December: a major update, and LADE Aquarium on Windows (Beta)</title>
       <link>https://pneumatheorem.org/devlog/first-half-of-december-major-update-and-windows-beta/</link>
       <guid isPermaLink="true">https://pneumatheorem.org/devlog/first-half-of-december-major-update-and-windows-beta/</guid>

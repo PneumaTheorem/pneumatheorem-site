@@ -7,6 +7,14 @@
     <language>zh-Hant</language>
     <atom:link href="https://pneumatheorem.org/zh/devlog/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>為什麼複雜任務要用多個模型</title>
+      <link>https://pneumatheorem.org/zh/devlog/why-multiple-models-for-complex-tasks/</link>
+      <guid isPermaLink="true">https://pneumatheorem.org/zh/devlog/why-multiple-models-for-complex-tasks/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+      <category>我們怎麼用 AI 開發</category>
+      <description>小型本地模型和進階模型分工時，我們量到了什麼：五個平行的本地分身、進階模型按階段拆分的成本，以及三個批判測試，其中包括本地模型能不能看出目標本身搞錯了。</description>
+    </item>
+    <item>
       <title>12 月上半月：大型版本更新，Windows Beta 同步推出</title>
       <link>https://pneumatheorem.org/zh/devlog/first-half-of-december-major-update-and-windows-beta/</link>
       <guid isPermaLink="true">https://pneumatheorem.org/zh/devlog/first-half-of-december-major-update-and-windows-beta/</guid>

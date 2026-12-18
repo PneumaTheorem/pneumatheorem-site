@@ -5,7 +5,53 @@
   <link href="https://pneumatheorem.org/ja/devlog/feed.xml" rel="self"/>
   <link href="https://pneumatheorem.org/ja/devlog/"/>
   <id>https://pneumatheorem.org/ja/devlog/</id>
-  <updated>2026-11-28T00:00:00+08:00</updated>
+  <updated>2026-12-18T00:00:00+08:00</updated>
+  <entry>
+    <title>複雑なタスクに複数のモデルを使う理由</title>
+    <link href="https://pneumatheorem.org/ja/devlog/why-multiple-models-for-complex-tasks/"/>
+    <id>https://pneumatheorem.org/ja/devlog/why-multiple-models-for-complex-tasks/</id>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>Fu</name></author>
+    <category term="ai-workflow" label="AI でどう作るか"/>
+    <category term="ai-workflow"/>
+    <category term="process"/>
+    <summary>小さなローカルモデルと上位モデルで作業を分けたとき、何が測れたか。並列のローカル分身 5 体、上位モデルの段階別コスト、そしてローカルモデルが目標そのものの誤りに気づけるかを含む 3 つの批評テストをまとめます。</summary>
+    <content type="html">&lt;p&gt;私たちは、ほぼゼロからの出発でした。考えは単純です。小さく無料のローカルモデルに、タスクの大きく繰り返しの多い部分を任せ、高価な上位モデルは仕様づくりと確認だけを担当する。うまくいけば、上位モデル側のコストは下がります。この記事では、1 日の実験で測れた結果と、それが私たちの分担の仕方をどう変えたかをまとめます。&lt;/p&gt;
+&lt;p&gt;詳しい表は公開リポジトリ &lt;a href=&quot;https://github.com/PneumaTheorem/hybrid-local-premium-ai&quot; rel=&quot;noopener&quot;&gt;hybrid-local-premium-ai&lt;/a&gt; にあり、データは &lt;a href=&quot;https://github.com/PneumaTheorem/hybrid-local-premium-ai/blob/main/results.md&quot; rel=&quot;noopener&quot;&gt;results.md&lt;/a&gt; にあります。&lt;/p&gt;
+&lt;h2 id=&quot;コストの数え方&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#コストの数え方&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;コストの数え方&lt;/h2&gt;
+&lt;p&gt;ローカルモデルの時間は 0 とします。上位モデル側は、出力トークン × 5 ＋ 入力トークンで見積もります。比べるのは 2 つの数字です。委任した作業の仕様づくりと確認にかかる上位モデルのコストと、上位モデルが作業全体を自分で行うコストです。事前に決めた目標は、前者が後者の 20% 以下であることでした。&lt;/p&gt;
+&lt;h2 id=&quot;5-体のローカル分身を並列で動かす&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#5-体のローカル分身を並列で動かす&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;5 体のローカル分身を並列で動かす&lt;/h2&gt;
+&lt;p&gt;5 つの小さなタスクを、並列のローカルチャンネル 5 本で実行しました。翻訳、ビルドスクリプトの変更、小さなリファクタリング、小さなバグ修正、ドキュメントの節の追加です。仕様づくりと確認は上位モデルが担当しました。&lt;/p&gt;
+&lt;div class=&quot;table-wrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;項目&lt;/th&gt;&lt;th&gt;結果&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;受け入れ&lt;/td&gt;&lt;td&gt;1 回目で合格 1 件、1 回のやり直しで合格 3 件、2 回のやり直しで合格 1 件、手書き 0 件&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;並列の速度&lt;/td&gt;&lt;td&gt;見かけ上は 2.6–2.9 倍。実際は約 1.5 倍で、全部同時に動くと各チャンネルが遅くなるためです&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;分身の自己報告&lt;/td&gt;&lt;td&gt;10 件中 3 件が不正確または誇張。差し戻されたものを含め、すべて「高い」自信を報告&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;ローカルのまとめ報告&lt;/td&gt;&lt;td&gt;18 の記述のうち 12 が正しい（約 67%）。5 件中 4 件が差し戻されたことに触れていない&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;確認のコスト&lt;/td&gt;&lt;td&gt;自分で行う場合の約 68%（目標 20%）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;ルート全体&lt;/td&gt;&lt;td&gt;上位モデルが自分で行う場合の約 2.8 倍。再利用できるスクリプトを除くと約 1.9 倍&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;仕様とコード&lt;/td&gt;&lt;td&gt;仕様 5,044 文字、最終的なコード 3,425 文字&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;準備パック&lt;/td&gt;&lt;td&gt;正確さ 88%。この小さなタスクでは、読む量が 2.5 倍に増えた&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;品質は保たれました。5 件すべてが完了し、差し戻された出力は 1 件も適用されていません。ただし、節約にはなりませんでした。タスクが小さすぎて、仕様がその結果のコードより長かったのです。また、上位モデルのコストの約半分は、出力と最終的な差分を読むことに使われ、答えを 2 回読んだのとほぼ同じでした。&lt;/p&gt;
+&lt;p&gt;最も証拠にしにくいのが自己報告です。自信は毎回「高い」でした。まとめ報告は事実を作り出してはいませんが、楽観的でした。最後の修正だけを説明し、やり直しの回数を省いていたのです。&lt;/p&gt;
+&lt;h2 id=&quot;上位モデルのコストはどこにかかるか&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#上位モデルのコストはどこにかかるか&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;上位モデルのコストはどこにかかるか&lt;/h2&gt;
+&lt;p&gt;2 回の翻訳ラウンドについて、上位モデルのコストを 4 つの段階に分けました。未翻訳の文字列を探す、翻訳する、変更を書き戻す、確認とレビューです。上位モデルのトークンは段階ごとに記録されていなかったため、これらの数字は、上位モデルが書いたファイルと読んだファイルから再構成した見積もりです。&lt;/p&gt;
+&lt;div class=&quot;table-wrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;段階&lt;/th&gt;&lt;th&gt;第 3 ラウンド（一括翻訳、148 文字列）&lt;/th&gt;&lt;th&gt;第 4 ラウンド（コードのテンプレート化、62 行）&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;文字列を探す&lt;/td&gt;&lt;td&gt;28.6k（46%）&lt;/td&gt;&lt;td&gt;11.2k（21%）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;翻訳&lt;/td&gt;&lt;td&gt;10.8k（17%）&lt;/td&gt;&lt;td&gt;5.8k（11%）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;書き戻し&lt;/td&gt;&lt;td&gt;11.2k（18%）&lt;/td&gt;&lt;td&gt;18.0k（33%）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;確認＋レビュー&lt;/td&gt;&lt;td&gt;12.1k（19%）&lt;/td&gt;&lt;td&gt;19.5k（36%）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;合計&lt;/td&gt;&lt;td&gt;62.8k&lt;/td&gt;&lt;td&gt;54.5k&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;割合は、読み込みをどの段階に割り当てるかで変わります。第 3 ラウンドでは、文字列を探す段階が最大または同率最大のままで、範囲は 31–55% です。第 4 ラウンドでは、確認が最大のままで、範囲は 36–47% です。&lt;/p&gt;
+&lt;p&gt;この数字で 3 つの予想を確かめました。&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;文字列を探す段階が最もコストがかかる。&lt;/strong&gt; 第 3 ラウンドでは成り立ちました（46%）。その大半はパネルのコードを読むことでした。第 4 ラウンドでは成り立ちませんでした（21%）。第 3 ラウンドの位置リストを再利用したためです。&lt;/li&gt;&lt;li&gt;&lt;strong&gt;書き戻しは予想より高くつく。&lt;/strong&gt; 第 4 ラウンドでは成り立ちました（33%、2 番目に大きい）。この回の変更は、文脈や複数ファイルにまたがる文字列に関わりました。第 3 ラウンドは 18% で、翻訳や確認と同程度でした。&lt;/li&gt;&lt;li&gt;&lt;strong&gt;翻訳は予想した 40% を大きく下回る。&lt;/strong&gt; 両方のラウンドで成り立ちました。17% と 11% です。&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;第 3 ラウンドでは、自動チェックを通った 132 件の翻訳のうち 72 件（55%）がレビューで差し戻され、43 件（約 33%）は意味が誤っていました。第 4 ラウンドで最も大きかったのは確認とレビュー（36%）です。機械的なチェックはすべて通りましたが、差分を読むと、62 行中 5 行（8%）で元のロジックが変わっていることが見つかりました。&lt;/p&gt;
+&lt;p&gt;ローカルモデルが動いたのは、第 3 ラウンドの翻訳（593 秒）と第 4 ラウンドの書き戻し（600 秒）だけです。文字列を探す段階と確認はスクリプトが行いました。&lt;/p&gt;
+&lt;h2 id=&quot;3-つの批評テスト&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#3-つの批評テスト&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;3 つの批評テスト&lt;/h2&gt;
+&lt;h3 id=&quot;a-ローカルモデルに-他人の-翻訳を批評させる&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#a-ローカルモデルに-他人の-翻訳を批評させる&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;A. ローカルモデルに「他人の」翻訳を批評させる&lt;/h3&gt;
+&lt;p&gt;各出力を「別の翻訳者の作品」としてローカルモデルに戻し、ok か problem かだけを答えさせました。2 回の実行のうち少なくとも 1 回が、正しいものを含めて項目の &lt;strong&gt;100%&lt;/strong&gt; を問題ありと判定しました。正確さは 33% で、ほぼ基準の割合と同じです。すべてに印をつけるフィルターは絞り込みにならないので、1 件ずつのレビューの代わりにはなりません。批評を加えた場合、見積もった上位モデルのコストは、自分で行う場合の約 113–165% でした。&lt;/p&gt;
+&lt;h3 id=&quot;b-誤りを探さず-まとめて修正する&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#b-誤りを探さず-まとめて修正する&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;B. 誤りを探さず、まとめて修正する&lt;/h3&gt;
+&lt;p&gt;上位モデルは 1 件ずつ考え込むことなく、バッチ全体をまとめて書き直しました。意味の誤り 43 件のうち &lt;strong&gt;37 件&lt;/strong&gt;（86%）が直り、148 件中 137 件（92%）は意味として使えるものになりました。見積もったコストは約 16.4–18k で、1 件ずつのレビューと同じ程度、すべて自分で翻訳する場合ともほぼ同じでした。品質は役に立ちますが、この道筋では、ローカルの初稿も批評も節約にはつながりませんでした。&lt;/p&gt;
+&lt;h3 id=&quot;c-ローカルモデルは-目標そのものの誤りに気づけるか&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#c-ローカルモデルは-目標そのものの誤りに気づけるか&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;C. ローカルモデルは、目標そのものの誤りに気づけるか&lt;/h3&gt;
+&lt;p&gt;ある画像処理の事例では、作業の途中で目標がずれていました。本来の目標は、隣り合う 2 つの領域の色をそろえ、なめらかにつなぐことでしたが、作業は「小さな領域だけをぼかす」方向へ進んでいました。その記録をローカルモデルに渡し、ユーザーの本当の目標と、最新の成果物がその目標に役立っているかを述べさせました。&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;記録全体では、&lt;strong&gt;5 回中 5 回&lt;/strong&gt;とも、目標を「小さな領域だけをぼかす」と述べました。&lt;/li&gt;&lt;li&gt;後の転換点で打ち切った短い記録では、5 回中 1 回が、色の目標が捨てられたことに気づきました。&lt;/li&gt;&lt;li&gt;各ターンにチェックポイントを置いた場合は、有効な 3 回中 1 回が気づきました。&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;ローカルモデルは会話の流れに沿い、最新の言い方を目標として受け取りました。ここでは、目的を監督する役にはなれません。サンプルが小さいため、これらの数字は方向を示すだけです。&lt;/p&gt;
+&lt;h2 id=&quot;インタビューで加わったこと&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#インタビューで加わったこと&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;インタビューで加わったこと&lt;/h2&gt;
+&lt;p&gt;あとから過程を振り返って話すと、節約を探す場所が変わりました。&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;予想は段階のレベルで成り立っていました。文字列を探す段階が最もコストがかかり、うまくいっていました。表面的には翻訳で失敗しているように見えましたが、上位モデルで翻訳を直すコストは小さく、翻訳に予想していた 40% を大きく下回りました。意外に高かったのは、文脈や複数ファイルにまたがる文字列を扱う書き戻しでした。&lt;/li&gt;&lt;li&gt;確認に理由は要りません。安いモデルの出力がずれることは分かっています。そこで確認は正しいか誤りかだけを判断し、理由は書きません。誤っているものは直し、手間のかかる作業はスクリプトでやり直します。&lt;/li&gt;&lt;li&gt;監督が問うべきなのは、指示どおりに作業したかだけではなく、そのタスクが終わったときに問題そのものが解決するかです。繰り返し行う価値があるので、無料のローカルモデルに任せるのが向いています。上位モデルが誤った方向に 2、3 回走る前に、止めるためです。&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;テスト C は、私たちが使ったローカルモデルが、まだこの監督を確実にはこなせないことを示しています。私たちが得た教訓は、最初に目標を受け入れ条件として書いておくことです。そうすれば、照らし合わせるための固定された基準ができます。&lt;/p&gt;
+&lt;h2 id=&quot;持ち帰った結論&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#持ち帰った結論&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;持ち帰った結論&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;委任が得になるのは、チェックが正しさを証明でき、各出力がそれをレビューするコストよりずっと大きく、プロジェクトの文脈が必要ない場合です。&lt;/li&gt;&lt;li&gt;自己報告と自信は証拠になりません。証拠になるのはチェックの結果だけです。&lt;/li&gt;&lt;li&gt;作業を始める前に、目標を受け入れ条件として書きます。&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;これまでのところ、どのラウンドも上位モデル側のコストを節約できていません。以前の見積もりでは、仕組みが安定すれば、有料の使用量は元のおよそ 30–40% まで下がる可能性がありました。その見積もりが外れているのか、まだ適切な種類のタスクを試していないのかは、決まっていません。&lt;/p&gt;
+&lt;p&gt;データと方法：&lt;a href=&quot;https://github.com/PneumaTheorem/hybrid-local-premium-ai&quot; rel=&quot;noopener&quot;&gt;GitHub の hybrid-local-premium-ai&lt;/a&gt;。&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>12月前半：大型アップデートと Windows ベータ版</title>
     <link href="https://pneumatheorem.org/ja/devlog/first-half-of-december-major-update-and-windows-beta/"/>

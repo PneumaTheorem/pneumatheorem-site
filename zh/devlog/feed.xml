@@ -5,7 +5,53 @@
   <link href="https://pneumatheorem.org/zh/devlog/feed.xml" rel="self"/>
   <link href="https://pneumatheorem.org/zh/devlog/"/>
   <id>https://pneumatheorem.org/zh/devlog/</id>
-  <updated>2026-11-28T00:00:00+08:00</updated>
+  <updated>2026-12-18T00:00:00+08:00</updated>
+  <entry>
+    <title>為什麼複雜任務要用多個模型</title>
+    <link href="https://pneumatheorem.org/zh/devlog/why-multiple-models-for-complex-tasks/"/>
+    <id>https://pneumatheorem.org/zh/devlog/why-multiple-models-for-complex-tasks/</id>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>Fu</name></author>
+    <category term="ai-workflow" label="我們怎麼用 AI 開發"/>
+    <category term="ai-workflow"/>
+    <category term="process"/>
+    <summary>小型本地模型和進階模型分工時，我們量到了什麼：五個平行的本地分身、進階模型按階段拆分的成本，以及三個批判測試，其中包括本地模型能不能看出目標本身搞錯了。</summary>
+    <content type="html">&lt;p&gt;我們幾乎是從零開始。想法很簡單：讓小型、免費的本地模型做任務裡大量、重複的部分，昂貴的進階模型只負責寫規格和檢查。如果行得通，進階模型那邊的花費就會變少。這篇整理一天實驗裡量到的結果，以及它怎麼改變我們的分工方式。&lt;/p&gt;
+&lt;p&gt;完整表格在我們的公開 repo：&lt;a href=&quot;https://github.com/PneumaTheorem/hybrid-local-premium-ai&quot; rel=&quot;noopener&quot;&gt;hybrid-local-premium-ai&lt;/a&gt;，數據在 &lt;a href=&quot;https://github.com/PneumaTheorem/hybrid-local-premium-ai/blob/main/results.md&quot; rel=&quot;noopener&quot;&gt;results.md&lt;/a&gt;。&lt;/p&gt;
+&lt;h2 id=&quot;成本怎麼算&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#成本怎麼算&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;成本怎麼算&lt;/h2&gt;
+&lt;p&gt;本地模型的時間算 0。進階模型那邊估算為輸出 token × 5 ＋ 輸入 token。我們比較兩個數字：寫規格和檢查外包工作的進階成本，以及進階模型自己從頭做完整件事的成本。事先定的目標是前者最多是後者的 20%。&lt;/p&gt;
+&lt;h2 id=&quot;五個本地分身平行做事&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#五個本地分身平行做事&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;五個本地分身平行做事&lt;/h2&gt;
+&lt;p&gt;五個小任務跑在五個平行的本地通道上：一題翻譯、一題改 build 腳本、一題小重構、一題小修 bug、一題補文件。規格和檢查由進階模型負責。&lt;/p&gt;
+&lt;div class=&quot;table-wrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;項目&lt;/th&gt;&lt;th&gt;結果&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;驗收&lt;/td&gt;&lt;td&gt;第一次就過 1 題，重做 1 次後過 3 題，重做 2 次後過 1 題，手寫 0 題&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;平行速度&lt;/td&gt;&lt;td&gt;表面 2.6–2.9 倍；實際約 1.5 倍，因為全部一起跑時每個通道都會變慢&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;分身自我回報&lt;/td&gt;&lt;td&gt;10 份裡有 3 份不實或誇大；每一份都回報「高」信心，被退回的也一樣&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;本地彙整報告&lt;/td&gt;&lt;td&gt;18 條陳述中 12 條正確（約 67%）；沒有提到 5 題中有 4 題曾被退回&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;驗收成本&lt;/td&gt;&lt;td&gt;約為自己做的 68%（目標 20%）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;整條路線&lt;/td&gt;&lt;td&gt;約為進階模型自己做的 2.8 倍；不含可重用腳本約 1.9 倍&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;規格與程式碼&lt;/td&gt;&lt;td&gt;規格 5,044 字元，最後的程式碼 3,425 字元&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;準備包&lt;/td&gt;&lt;td&gt;準確率 88%；在這些小題上，要讀的文字變成 2.5 倍&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;品質有守住：五題都完成，被退回的輸出一份都沒有套用。但沒有省到。題目太小，規格比它產生的程式碼還長。而且進階成本大約一半花在讀輸出和最後的 diff，差不多等於把答案讀了兩遍。&lt;/p&gt;
+&lt;p&gt;最不能當證據的是自我回報。信心每次都是「高」，彙整報告沒有編造事實，但過度樂觀：它只描述最後一次修正，把重做的次數略過了。&lt;/p&gt;
+&lt;h2 id=&quot;進階模型的成本花在哪裡&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#進階模型的成本花在哪裡&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;進階模型的成本花在哪裡&lt;/h2&gt;
+&lt;p&gt;我們把兩輪翻譯作業裡進階模型的成本拆成四個階段：找出未翻的字串、翻譯、寫回修改、檢查加審閱。進階模型的 token 沒有按階段記錄，所以這些數字是估算，從它寫出和讀過的檔案重建。&lt;/p&gt;
+&lt;div class=&quot;table-wrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;階段&lt;/th&gt;&lt;th&gt;第 3 輪（批次翻譯，148 條字串）&lt;/th&gt;&lt;th&gt;第 4 輪（程式模板重構，62 行）&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;找出字串&lt;/td&gt;&lt;td&gt;28.6k（46%）&lt;/td&gt;&lt;td&gt;11.2k（21%）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;翻譯&lt;/td&gt;&lt;td&gt;10.8k（17%）&lt;/td&gt;&lt;td&gt;5.8k（11%）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;寫回修改&lt;/td&gt;&lt;td&gt;11.2k（18%）&lt;/td&gt;&lt;td&gt;18.0k（33%）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;檢查＋審閱&lt;/td&gt;&lt;td&gt;12.1k（19%）&lt;/td&gt;&lt;td&gt;19.5k（36%）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;合計&lt;/td&gt;&lt;td&gt;62.8k&lt;/td&gt;&lt;td&gt;54.5k&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;占比會隨「讀取」怎麼分給各階段而變動。第 3 輪找出字串維持最大或並列最大，範圍 31–55%；第 4 輪檢查維持最大，範圍 36–47%。&lt;/p&gt;
+&lt;p&gt;我們用這些數字檢查了三個預期：&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;找出字串最花錢。&lt;/strong&gt; 第 3 輪成立（46%），其中大部分是讀面板程式；第 4 輪不成立（21%），因為沿用了第 3 輪的位置清單。&lt;/li&gt;&lt;li&gt;&lt;strong&gt;寫回修改比預期貴。&lt;/strong&gt; 第 4 輪成立（33%，第二大），這一輪的修改牽涉上下文和跨檔案的字串；第 3 輪是 18%，和翻譯、檢查差不多。&lt;/li&gt;&lt;li&gt;&lt;strong&gt;翻譯遠低於預期的 40%。&lt;/strong&gt; 兩輪都成立：17% 和 11%。&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;第 3 輪裡，通過自動檢查的 132 條翻譯有 72 條在審閱時被退回（55%），其中 43 條（約 33%）意思錯了。第 4 輪最大的階段是檢查加審閱（36%）。機械檢查都過了，但讀 diff 仍找出 62 行中有 5 行（8%）改動了原本的邏輯。&lt;/p&gt;
+&lt;p&gt;本地模型只在第 3 輪跑翻譯（593 秒）、第 4 輪跑寫回（600 秒）。找字串和檢查都由腳本完成。&lt;/p&gt;
+&lt;h2 id=&quot;三個批判測試&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#三個批判測試&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;三個批判測試&lt;/h2&gt;
+&lt;h3 id=&quot;a-讓本地模型批判-別人的-翻譯&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#a-讓本地模型批判-別人的-翻譯&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;A. 讓本地模型批判「別人的」翻譯&lt;/h3&gt;
+&lt;p&gt;把每一筆輸出當成「另一位翻譯的作品」交回給本地模型，只要求它判斷 ok 或 problem。兩次執行中至少一次把 &lt;strong&gt;100%&lt;/strong&gt; 的項目都標成有問題，對的也在內。準確率 33%，差不多等於底數。全部都標的過濾器起不到過濾作用，所以取代不了逐條審閱。加上批判之後，估算的進階成本約為自己做的 113–165%。&lt;/p&gt;
+&lt;h3 id=&quot;b-不找錯-整批修訂&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#b-不找錯-整批修訂&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;B. 不找錯，整批修訂&lt;/h3&gt;
+&lt;p&gt;進階模型不逐條推理，直接整批改寫。43 筆意思錯的修好 &lt;strong&gt;37 筆&lt;/strong&gt;（86%），148 筆中有 137 筆（92%）意思可用。估算成本約 16.4–18k，和逐條審閱同一個量級，也和自己全部翻譯差不多。品質有用，但在這條路上，本地第一稿和批判都沒有省到。&lt;/p&gt;
+&lt;h3 id=&quot;c-本地模型能不能看出目標本身搞錯了&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#c-本地模型能不能看出目標本身搞錯了&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;C. 本地模型能不能看出目標本身搞錯了？&lt;/h3&gt;
+&lt;p&gt;在一個影像處理案例裡，目標在過程中偏掉了：原本要的是兩個相鄰區域顏色一致、平滑混合，後來工作卻往「只模糊一小塊區域」的方向走。我們把紀錄交給本地模型，請它說出使用者真正的目標，以及最新的交付有沒有服務這個目標。&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;完整紀錄：&lt;strong&gt;5 次中 5 次&lt;/strong&gt;都把目標寫成只模糊一小塊區域。&lt;/li&gt;&lt;li&gt;截到後面轉折點的較短紀錄：5 次中有 1 次看出顏色目標被丟掉了。&lt;/li&gt;&lt;li&gt;每個回合設檢查點：3 次有效執行中有 1 次看出。&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;本地模型跟著對話走，把最新的說法當成目標。在這裡它不能當目的監督者。樣本很小，這些數字只代表方向。&lt;/p&gt;
+&lt;h2 id=&quot;訪談補充了什麼&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#訪談補充了什麼&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;訪談補充了什麼&lt;/h2&gt;
+&lt;p&gt;事後把過程談一遍，改變了我們找省錢空間的地方：&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;預期在階段層級上成立。找出字串花最多，而且做得好。表面上看失敗在翻譯，但用進階模型修翻譯花得很少，遠低於原本預期翻譯會占的 40%。真正意外貴的，是牽涉上下文和跨檔案字串的寫回修改。&lt;/li&gt;&lt;li&gt;檢查不需要寫理由。便宜模型的輸出會有偏差，這是已知的。所以檢查只判斷對或不對，不寫原因；錯的直接修，繁瑣的工作交給腳本重跑。&lt;/li&gt;&lt;li&gt;監督該問的是：假定任務完成了，能不能解決問題本身，而不只是指令有沒有照做。這件事值得反覆做，所以適合交給免費的本地模型，在進階模型往錯的方向跑兩三次之前先喊停。&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;測試 C 顯示，我們用的本地模型目前還不能可靠地做這種監督。我們得到的教訓是：一開始就把目標寫成驗收條件，才有固定的東西可以對照。&lt;/p&gt;
+&lt;h2 id=&quot;我們帶走的結論&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#我們帶走的結論&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt;我們帶走的結論&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;外包要划算，前提是檢查能證明正確、每一份輸出遠大於審閱它的成本，而且不需要專案上下文。&lt;/li&gt;&lt;li&gt;自我回報和信心不是證據，只有檢查結果才是。&lt;/li&gt;&lt;li&gt;開工前，先把目標寫成驗收條件。&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;到目前為止，這幾輪都沒有省下進階模型的成本。先前的估計是，系統穩定後，付費用量可以降到原本的大約 30–40%。是估計失準，還是還沒測到對的任務類型，目前還沒有定論。&lt;/p&gt;
+&lt;p&gt;數據與方法：&lt;a href=&quot;https://github.com/PneumaTheorem/hybrid-local-premium-ai&quot; rel=&quot;noopener&quot;&gt;GitHub 上的 hybrid-local-premium-ai&lt;/a&gt;。&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>12 月上半月：大型版本更新，Windows Beta 同步推出</title>
     <link href="https://pneumatheorem.org/zh/devlog/first-half-of-december-major-update-and-windows-beta/"/>

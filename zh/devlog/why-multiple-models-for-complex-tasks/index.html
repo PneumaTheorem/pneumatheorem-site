@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>為什麼複雜任務要用多個模型 — PneumaTheorem</title>
+<meta name="description" content="小型本地模型和進階模型分工時，我們量到了什麼：五個平行的本地分身、進階模型按階段拆分的成本，以及三個批判測試，其中包括本地模型能不能看出目標本身搞錯了。">
+<link rel="canonical" href="https://pneumatheorem.org/zh/devlog/why-multiple-models-for-complex-tasks/">
+<link rel="alternate" hreflang="en" href="https://pneumatheorem.org/devlog/why-multiple-models-for-complex-tasks/">
+<link rel="alternate" hreflang="zh-Hant" href="https://pneumatheorem.org/zh/devlog/why-multiple-models-for-complex-tasks/">
+<link rel="alternate" hreflang="ja" href="https://pneumatheorem.org/ja/devlog/why-multiple-models-for-complex-tasks/">
+<link rel="alternate" hreflang="x-default" href="https://pneumatheorem.org/devlog/why-multiple-models-for-complex-tasks/">
+<link rel="alternate" type="application/atom+xml" title="PneumaTheorem Devlog (Atom)" href="/zh/devlog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="PneumaTheorem Devlog (RSS)" href="/zh/devlog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PneumaTheorem">
+<meta property="og:title" content="為什麼複雜任務要用多個模型 — PneumaTheorem">
+<meta property="og:description" content="小型本地模型和進階模型分工時，我們量到了什麼：五個平行的本地分身、進階模型按階段拆分的成本，以及三個批判測試，其中包括本地模型能不能看出目標本身搞錯了。">
+<meta property="og:url" content="https://pneumatheorem.org/zh/devlog/why-multiple-models-for-complex-tasks/">
+<meta property="og:image" content="https://pneumatheorem.org/assets/img/og-1200x630.jpg?v=1a70ddfc">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="我們怎麼用 AI 開發">
+<meta property="article:tag" content="AI 工作流">
+<meta property="article:tag" content="流程">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@PneumaTheorem">
+<meta name="twitter:title" content="為什麼複雜任務要用多個模型 — PneumaTheorem">
+<meta name="twitter:description" content="小型本地模型和進階模型分工時，我們量到了什麼：五個平行的本地分身、進階模型按階段拆分的成本，以及三個批判測試，其中包括本地模型能不能看出目標本身搞錯了。">
+<meta name="twitter:image" content="https://pneumatheorem.org/assets/img/og-1200x630.jpg?v=1a70ddfc">
+<meta name="theme-color" content="#0c0d12">
+<link rel="icon" type="image/png" href="/assets/favicon-512.png">
+<link rel="preload" href="/assets/fonts/Cinzel-Variable-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=b03a3287">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "為什麼複雜任務要用多個模型", "description": "小型本地模型和進階模型分工時，我們量到了什麼：五個平行的本地分身、進階模型按階段拆分的成本，以及三個批判測試，其中包括本地模型能不能看出目標本身搞錯了。", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "zh-Hant", "author": {"@type": "Organization", "name": "Fu"}, "publisher": {"@type": "Organization", "name": "PneumaTheorem", "url": "https://pneumatheorem.org"}, "mainEntityOfPage": "https://pneumatheorem.org/zh/devlog/why-multiple-models-for-complex-tasks/", "image": "https://pneumatheorem.org/assets/img/og-1200x630.jpg?v=1a70ddfc", "keywords": "AI 工作流, 流程"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到內容</a>
+<nav class="nav" aria-label="PneumaTheorem">
+  <div class="nav-inner">
+    <a class="nav-logo" href="/zh/"><img src="/assets/img/ptlogo.svg?v=f0a711f1" alt="" width="26" height="28"><span>PneumaTheorem</span></a>
+    <div class="nav-links"><a href="/zh/lade/">LADE</a><a href="/zh/intense/">Intense</a><a href="/zh/devlog/" aria-current="page">日誌</a><a href="/zh/news/">公告</a><a href="/zh/#studio">工作室</a><a href="/zh/legal/">條款</a></div>
+    <div class="nav-lang" aria-label="語言"><a href="/devlog/why-multiple-models-for-complex-tasks/" hreflang="en" lang="en">EN</a><a href="/zh/devlog/why-multiple-models-for-complex-tasks/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">中文</a><a href="/ja/devlog/why-multiple-models-for-complex-tasks/" hreflang="ja" lang="ja">日本語</a></div>
+  </div>
+</nav>
+
+<header class="page-head post-head">
+  <p class="eyebrow"><a href="/zh/devlog/">日誌</a> / <a href="/zh/devlog/category/ai-workflow/">我們怎麼用 AI 開發</a></p>
+  <h1>為什麼複雜任務要用多個模型</h1>
+  <p class="lede">小型本地模型和進階模型分工時，我們量到了什麼：五個平行的本地分身、進階模型按階段拆分的成本，以及三個批判測試，其中包括本地模型能不能看出目標本身搞錯了。</p>
+  <p class="post-meta"><time datetime="2026-12-18">2026.12.18</time> · <span>約 5 分鐘</span> · <span>作者 Fu</span></p>
+</header>
+<main id="main" class="doc post-page">
+  
+  <div class="post-layout">
+    <aside class="post-side"><nav class="toc" aria-label="本頁目錄"><p class="toc-title">本頁目錄</p><ol><li class="l2"><a href="#成本怎麼算">成本怎麼算</a></li><li class="l2"><a href="#五個本地分身平行做事">五個本地分身平行做事</a></li><li class="l2"><a href="#進階模型的成本花在哪裡">進階模型的成本花在哪裡</a></li><li class="l2"><a href="#三個批判測試">三個批判測試</a></li><li class="l3"><a href="#a-讓本地模型批判-別人的-翻譯">A. 讓本地模型批判「別人的」翻譯</a></li><li class="l3"><a href="#b-不找錯-整批修訂">B. 不找錯，整批修訂</a></li><li class="l3"><a href="#c-本地模型能不能看出目標本身搞錯了">C. 本地模型能不能看出目標本身搞錯了？</a></li><li class="l2"><a href="#訪談補充了什麼">訪談補充了什麼</a></li><li class="l2"><a href="#我們帶走的結論">我們帶走的結論</a></li></ol></nav></aside>
+    <article class="post-body doc-body">
+      <p>我們幾乎是從零開始。想法很簡單：讓小型、免費的本地模型做任務裡大量、重複的部分，昂貴的進階模型只負責寫規格和檢查。如果行得通，進階模型那邊的花費就會變少。這篇整理一天實驗裡量到的結果，以及它怎麼改變我們的分工方式。</p>
+<p>完整表格在我們的公開 repo：<a href="https://github.com/PneumaTheorem/hybrid-local-premium-ai" rel="noopener">hybrid-local-premium-ai</a>，數據在 <a href="https://github.com/PneumaTheorem/hybrid-local-premium-ai/blob/main/results.md" rel="noopener">results.md</a>。</p>
+<h2 id="成本怎麼算"><a class="anchor" href="#成本怎麼算" aria-hidden="true">#</a>成本怎麼算</h2>
+<p>本地模型的時間算 0。進階模型那邊估算為輸出 token × 5 ＋ 輸入 token。我們比較兩個數字：寫規格和檢查外包工作的進階成本，以及進階模型自己從頭做完整件事的成本。事先定的目標是前者最多是後者的 20%。</p>
+<h2 id="五個本地分身平行做事"><a class="anchor" href="#五個本地分身平行做事" aria-hidden="true">#</a>五個本地分身平行做事</h2>
+<p>五個小任務跑在五個平行的本地通道上：一題翻譯、一題改 build 腳本、一題小重構、一題小修 bug、一題補文件。規格和檢查由進階模型負責。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>結果</th></tr></thead><tbody><tr><td>驗收</td><td>第一次就過 1 題，重做 1 次後過 3 題，重做 2 次後過 1 題，手寫 0 題</td></tr><tr><td>平行速度</td><td>表面 2.6–2.9 倍；實際約 1.5 倍，因為全部一起跑時每個通道都會變慢</td></tr><tr><td>分身自我回報</td><td>10 份裡有 3 份不實或誇大；每一份都回報「高」信心，被退回的也一樣</td></tr><tr><td>本地彙整報告</td><td>18 條陳述中 12 條正確（約 67%）；沒有提到 5 題中有 4 題曾被退回</td></tr><tr><td>驗收成本</td><td>約為自己做的 68%（目標 20%）</td></tr><tr><td>整條路線</td><td>約為進階模型自己做的 2.8 倍；不含可重用腳本約 1.9 倍</td></tr><tr><td>規格與程式碼</td><td>規格 5,044 字元，最後的程式碼 3,425 字元</td></tr><tr><td>準備包</td><td>準確率 88%；在這些小題上，要讀的文字變成 2.5 倍</td></tr></tbody></table></div>
+<p>品質有守住：五題都完成，被退回的輸出一份都沒有套用。但沒有省到。題目太小，規格比它產生的程式碼還長。而且進階成本大約一半花在讀輸出和最後的 diff，差不多等於把答案讀了兩遍。</p>
+<p>最不能當證據的是自我回報。信心每次都是「高」，彙整報告沒有編造事實，但過度樂觀：它只描述最後一次修正，把重做的次數略過了。</p>
+<h2 id="進階模型的成本花在哪裡"><a class="anchor" href="#進階模型的成本花在哪裡" aria-hidden="true">#</a>進階模型的成本花在哪裡</h2>
+<p>我們把兩輪翻譯作業裡進階模型的成本拆成四個階段：找出未翻的字串、翻譯、寫回修改、檢查加審閱。進階模型的 token 沒有按階段記錄，所以這些數字是估算，從它寫出和讀過的檔案重建。</p>
+<div class="table-wrap"><table><thead><tr><th>階段</th><th>第 3 輪（批次翻譯，148 條字串）</th><th>第 4 輪（程式模板重構，62 行）</th></tr></thead><tbody><tr><td>找出字串</td><td>28.6k（46%）</td><td>11.2k（21%）</td></tr><tr><td>翻譯</td><td>10.8k（17%）</td><td>5.8k（11%）</td></tr><tr><td>寫回修改</td><td>11.2k（18%）</td><td>18.0k（33%）</td></tr><tr><td>檢查＋審閱</td><td>12.1k（19%）</td><td>19.5k（36%）</td></tr><tr><td>合計</td><td>62.8k</td><td>54.5k</td></tr></tbody></table></div>
+<p>占比會隨「讀取」怎麼分給各階段而變動。第 3 輪找出字串維持最大或並列最大，範圍 31–55%；第 4 輪檢查維持最大，範圍 36–47%。</p>
+<p>我們用這些數字檢查了三個預期：</p>
+<ul><li><strong>找出字串最花錢。</strong> 第 3 輪成立（46%），其中大部分是讀面板程式；第 4 輪不成立（21%），因為沿用了第 3 輪的位置清單。</li><li><strong>寫回修改比預期貴。</strong> 第 4 輪成立（33%，第二大），這一輪的修改牽涉上下文和跨檔案的字串；第 3 輪是 18%，和翻譯、檢查差不多。</li><li><strong>翻譯遠低於預期的 40%。</strong> 兩輪都成立：17% 和 11%。</li></ul>
+<p>第 3 輪裡，通過自動檢查的 132 條翻譯有 72 條在審閱時被退回（55%），其中 43 條（約 33%）意思錯了。第 4 輪最大的階段是檢查加審閱（36%）。機械檢查都過了，但讀 diff 仍找出 62 行中有 5 行（8%）改動了原本的邏輯。</p>
+<p>本地模型只在第 3 輪跑翻譯（593 秒）、第 4 輪跑寫回（600 秒）。找字串和檢查都由腳本完成。</p>
+<h2 id="三個批判測試"><a class="anchor" href="#三個批判測試" aria-hidden="true">#</a>三個批判測試</h2>
+<h3 id="a-讓本地模型批判-別人的-翻譯"><a class="anchor" href="#a-讓本地模型批判-別人的-翻譯" aria-hidden="true">#</a>A. 讓本地模型批判「別人的」翻譯</h3>
+<p>把每一筆輸出當成「另一位翻譯的作品」交回給本地模型，只要求它判斷 ok 或 problem。兩次執行中至少一次把 <strong>100%</strong> 的項目都標成有問題，對的也在內。準確率 33%，差不多等於底數。全部都標的過濾器起不到過濾作用，所以取代不了逐條審閱。加上批判之後，估算的進階成本約為自己做的 113–165%。</p>
+<h3 id="b-不找錯-整批修訂"><a class="anchor" href="#b-不找錯-整批修訂" aria-hidden="true">#</a>B. 不找錯，整批修訂</h3>
+<p>進階模型不逐條推理，直接整批改寫。43 筆意思錯的修好 <strong>37 筆</strong>（86%），148 筆中有 137 筆（92%）意思可用。估算成本約 16.4–18k，和逐條審閱同一個量級，也和自己全部翻譯差不多。品質有用，但在這條路上，本地第一稿和批判都沒有省到。</p>
+<h3 id="c-本地模型能不能看出目標本身搞錯了"><a class="anchor" href="#c-本地模型能不能看出目標本身搞錯了" aria-hidden="true">#</a>C. 本地模型能不能看出目標本身搞錯了？</h3>
+<p>在一個影像處理案例裡，目標在過程中偏掉了：原本要的是兩個相鄰區域顏色一致、平滑混合，後來工作卻往「只模糊一小塊區域」的方向走。我們把紀錄交給本地模型，請它說出使用者真正的目標，以及最新的交付有沒有服務這個目標。</p>
+<ul><li>完整紀錄：<strong>5 次中 5 次</strong>都把目標寫成只模糊一小塊區域。</li><li>截到後面轉折點的較短紀錄：5 次中有 1 次看出顏色目標被丟掉了。</li><li>每個回合設檢查點：3 次有效執行中有 1 次看出。</li></ul>
+<p>本地模型跟著對話走，把最新的說法當成目標。在這裡它不能當目的監督者。樣本很小，這些數字只代表方向。</p>
+<h2 id="訪談補充了什麼"><a class="anchor" href="#訪談補充了什麼" aria-hidden="true">#</a>訪談補充了什麼</h2>
+<p>事後把過程談一遍，改變了我們找省錢空間的地方：</p>
+<ul><li>預期在階段層級上成立。找出字串花最多，而且做得好。表面上看失敗在翻譯，但用進階模型修翻譯花得很少，遠低於原本預期翻譯會占的 40%。真正意外貴的，是牽涉上下文和跨檔案字串的寫回修改。</li><li>檢查不需要寫理由。便宜模型的輸出會有偏差，這是已知的。所以檢查只判斷對或不對，不寫原因；錯的直接修，繁瑣的工作交給腳本重跑。</li><li>監督該問的是：假定任務完成了，能不能解決問題本身，而不只是指令有沒有照做。這件事值得反覆做，所以適合交給免費的本地模型，在進階模型往錯的方向跑兩三次之前先喊停。</li></ul>
+<p>測試 C 顯示，我們用的本地模型目前還不能可靠地做這種監督。我們得到的教訓是：一開始就把目標寫成驗收條件，才有固定的東西可以對照。</p>
+<h2 id="我們帶走的結論"><a class="anchor" href="#我們帶走的結論" aria-hidden="true">#</a>我們帶走的結論</h2>
+<ul><li>外包要划算，前提是檢查能證明正確、每一份輸出遠大於審閱它的成本，而且不需要專案上下文。</li><li>自我回報和信心不是證據，只有檢查結果才是。</li><li>開工前，先把目標寫成驗收條件。</li></ul>
+<p>到目前為止，這幾輪都沒有省下進階模型的成本。先前的估計是，系統穩定後，付費用量可以降到原本的大約 30–40%。是估計失準，還是還沒測到對的任務類型，目前還沒有定論。</p>
+<p>數據與方法：<a href="https://github.com/PneumaTheorem/hybrid-local-premium-ai" rel="noopener">GitHub 上的 hybrid-local-premium-ai</a>。</p>
+      <p class="ai-note">我們開發 LADE 時會用 AI 輔助工具，每一項改動都會自己檢查與測試。</p>
+      <p class="post-tags"><a class="chip" href="/zh/devlog/tag/ai-workflow/">AI 工作流</a><a class="chip" href="/zh/devlog/tag/process/">流程</a></p>
+      
+      
+      <p class="post-note">發現錯誤？請寄到 kevin@pneumatheorem.org。</p>
+    </article>
+  </div>
+  <nav class="post-nav" aria-label="全部文章"><a class="pn prev" href="/zh/devlog/first-half-of-december-major-update-and-windows-beta/" lang="zh"><small>上一篇</small><strong>12 月上半月：大型版本更新，Windows Beta 同步推出</strong></a><span class="pn next empty"></span></nav>
+  
+  <aside class="subscribe-box" aria-label="追蹤更新">
+  <div><h2>追蹤更新</h2><p>新文章會先出現在這裡，用任何 RSS 閱讀器都能訂閱。</p></div>
+  <p class="subscribe-links"><a class="btn btn-sm" href="/zh/devlog/feed.xml">Atom 訂閱</a> <a class="btn btn-sm btn-ghost" href="/zh/devlog/rss.xml">RSS 訂閱</a></p>
+</aside>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-head">PneumaTheorem</p>
+      <strong>PneumaTheorem</strong><br>
+      獨立工作室<br>
+      <a href="mailto:kevin@pneumatheorem.org">kevin@pneumatheorem.org</a>
+      <p class="copyright">© 2026 PneumaTheorem 保留所有權利。</p>
+      <p class="bgm-credit">♪ 風の祈り — PneumaTheorem</p>
+    </div>
+    <div>
+      <p class="footer-head">產品</p>
+      <ul>
+        <li><a href="/zh/lade/">LADE</a></li>
+        
+        <li><a href="/zh/lade/aquarium/">LADE Aquarium</a></li>
+        <li><a href="/zh/intense/">Intense</a></li>
+        <li><a href="/zh/devlog/">日誌</a></li>
+        <li><a href="/zh/lade/install/">安裝說明</a></li>
+        <li><a href="/zh/news/">公告</a></li>
+        <li><a href="https://x.com/PneumaTheorem" rel="noopener">X</a></li><li><a href="https://www.youtube.com/@PneumaTheorem" rel="noopener">YouTube</a></li><li><a href="https://www.reddit.com/user/PneumaTheorem/" rel="noopener">Reddit</a></li>
+        <li><a href="https://github.com/PneumaTheorem" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-head">條款</p>
+      <ul>
+        <li><a href="/zh/legal/privacy/">隱私權</a></li>
+        <li><a href="/zh/legal/eula/">使用授權（EULA）</a></li>
+        <li><a href="/zh/legal/streaming/">直播與影片</a></li>
+        <li><a href="/zh/legal/licenses/">第三方授權</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<div class="pt-dock">
+  <audio id="pt-bgm-audio" src="/assets/audio/kaze-no-inori.mp3?v=35837b6d" preload="none" loop></audio>
+  <button id="pt-bgm" type="button" class="chip" aria-pressed="false" aria-label="播放音樂" title="♪ 風の祈り — PneumaTheorem"><span aria-hidden="true">♪</span> <span class="bgm-label">背景音樂「風之祈禱」</span></button>
+  <button id="pt-theme" type="button" class="chip">自動</button>
+</div>
+<script src="/assets/js/hero.js?v=a2033da1" defer></script>
+<script>
+/* 日夜：自動（跟系統）→ 白天（淺色、白天的圖）→ 夜（深色、夜的圖）。
+   不寫 localStorage（隱私頁寫了本站不存任何東西），重新整理回到自動。 */
+(function () {
+  var names = ["自動", "白天", "夜晚"], aria = "時辰：{name}，按一下切換", modes = ['', 'light', 'dark'], i = 0;
+  var media = { '': '(prefers-color-scheme: dark)', light: 'not all', dark: 'all' };
+  var btn = document.getElementById('pt-theme');
+  function sync() { btn.textContent = names[i]; btn.setAttribute('aria-label', aria.replace('{name}', names[i])); }
+  sync();
+  btn.addEventListener('click', function () {
+    i = (i + 1) % 3;
+    if (modes[i]) document.documentElement.setAttribute('data-theme', modes[i]);
+    else document.documentElement.removeAttribute('data-theme');
+    var ss = document.querySelectorAll('picture.dn source[media]');
+    for (var k = 0; k < ss.length; k++) ss[k].setAttribute('media', media[modes[i]]);
+    sync();
+  });
+})();
+</script>
+<script>
+/* 背景音樂：預設不播放（瀏覽器也會擋自動播放）。不寫 localStorage。音量約一半。 */
+(function () {
+  var audio = document.getElementById('pt-bgm-audio');
+  var btn = document.getElementById('pt-bgm');
+  if (!audio || !btn) return;
+  audio.volume = 0.5;
+  var playLabel = "播放音樂", pauseLabel = "暫停音樂";
+  function sync() {
+    var on = !audio.paused;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? pauseLabel : playLabel);
+  }
+  btn.addEventListener('click', function () {
+    if (audio.paused) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    } else audio.pause();
+  });
+  audio.addEventListener('play', sync);
+  audio.addEventListener('pause', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
+</body>
+</html>

@@ -7,6 +7,14 @@
     <language>ja</language>
     <atom:link href="https://pneumatheorem.org/ja/devlog/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>複雑なタスクに複数のモデルを使う理由</title>
+      <link>https://pneumatheorem.org/ja/devlog/why-multiple-models-for-complex-tasks/</link>
+      <guid isPermaLink="true">https://pneumatheorem.org/ja/devlog/why-multiple-models-for-complex-tasks/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+      <category>AI でどう作るか</category>
+      <description>小さなローカルモデルと上位モデルで作業を分けたとき、何が測れたか。並列のローカル分身 5 体、上位モデルの段階別コスト、そしてローカルモデルが目標そのものの誤りに気づけるかを含む 3 つの批評テストをまとめます。</description>
+    </item>
+    <item>
       <title>12月前半：大型アップデートと Windows ベータ版</title>
       <link>https://pneumatheorem.org/ja/devlog/first-half-of-december-major-update-and-windows-beta/</link>
       <guid isPermaLink="true">https://pneumatheorem.org/ja/devlog/first-half-of-december-major-update-and-windows-beta/</guid>
