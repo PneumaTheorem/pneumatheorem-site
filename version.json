@@ -1,14 +1,14 @@
 {
- "version": "1.1",
- "build": 2,
+ "version": "2.0",
+ "build": 4,
  "page": {
   "zh": "https://accounts.booth.pm/library",
   "en": "https://accounts.booth.pm/library",
   "ja": "https://accounts.booth.pm/library"
  },
  "notes": {
-  "zh": "開機更快；凍結時可以放掉記憶體（效能優先）；修正切換場景、解凍時閃一下。",
-  "en": "Faster startup; frees memory while frozen (Performance mode); fixes a flash when switching scenes or thawing.",
-  "ja": "起動が速くなりました。凍結中にメモリを解放（性能優先）。シーン切り替え・解凍時のちらつきを修正。"
+  "zh": "2.0 為 macOS 原生版，與先前的 1.x 網頁版不同。抽屜新增記帳模式與精簡模式；角色對話全面重寫並支援三語即時切換；新增智慧音樂睡眠計時器；水下光影與系統負擔也一併調整。",
+  "en": "2.0 is the native macOS version, separate from the earlier 1.x web version. New drawer bookkeeping mode and Compact Mode; fully rewritten character dialog with live switching between three languages; a smart music sleep timer; refined underwater light and a lighter system load.",
+  "ja": "2.0 は macOS ネイティブ版で、これまでの 1.x ウェブ版とは別のものです。ドロワーに家計簿モードとコンパクトモードを追加。キャラクターのセリフを全面的に書き直し、3 言語の切り替えにすぐ対応。スマート音楽スリープタイマーを追加。水中の光を調整し、システムへの負荷も軽くしました。"
  }
 }
